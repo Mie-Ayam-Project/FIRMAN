@@ -1,0 +1,234 @@
+
+
+@theme {
+  --font-poppins: 'Poppins', sans-serif;
+
+  --bg-hero-section: #450001;
+  --btn-primary-color: #D33131;
+  --btn-primary-color-hover: #c92b2b;
+
+  --bg-primary: #ffffff;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-poppins);
+    overflow-x: hidden;
+  }
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+}
+
+.viewport {
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.content {
+  will-change: transform;
+}
+
+.container-hero {
+  background-color: var(--bg-hero-section);
+  @apply min-h-screen w-screen relative flex flex-col items-center justify-between z-20;
+}
+
+.container-hero::before,
+.container-hero::after {
+  content: "";
+  position: absolute;
+  width: 35vw;
+  height: 35vw;
+  border-radius: 50%;
+  background-color: rgba(213, 71, 0, 0.45);
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container-hero::before {
+  top: 0;
+  left: 0;
+  transform: translate(-20%, -20%);
+}
+
+.container-hero::after {
+  bottom: 0;
+  right: 0;
+  transform: translate(10%, 10%);
+}
+
+.nav-items {
+  @apply hidden md:flex items-center gap-8 text-sm font-medium text-white/80;
+}
+
+.nav-item {
+  @apply text-white opacity-70 hover:opacity-100 transition-all duration-200 font-medium;
+}
+
+.hero-text-container {
+  @apply relative z-10 flex flex-col items-center justify-center text-center max-w-4xl mx-auto px-6 my-auto mt-10;
+}
+
+
+
+
+/* BTN */
+.btn-primary {
+  @apply inline-block px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-(--btn-primary-color) hover:bg-(--btn-primary-color-hover) transition-all duration-200 hover:scale-105
+}
+
+
+.btn-slider {
+  width: 220px;
+  height: 60px;
+  background-color: var(--btn-primary-color);
+  border: none;
+  border-radius: 50px;
+  padding: 6px;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  outline: none;
+
+
+}
+
+.btn-slider .circle {
+  width: 48px;
+  height: 48px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #cb2d3e;
+  font-size: 20px;
+  font-weight: bold;
+
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-slider.active .circle {
+  transform: translateX(160px);
+}
+
+.hero-can-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-height: 50%;
+  /* transform: translateY(20%); */
+  z-index: 30;
+  pointer-events: none;
+}
+
+.hero-can-img {
+  position: relative;
+  z-index: 1;
+  width: 80vw;
+  max-width: 1000px;
+  object-fit: contain;
+  object-position: top;
+  min-height: 50vh;
+  height: 75vh;
+  object-fit: cover;
+  filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.45));
+  user-select: none;
+}
+
+.hero-text-headline {
+  @apply text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-wide text-white leading-tight;
+}
+
+.hero-text-subheadline {
+  @apply mt-6 text-base sm:text-lg text-white/75 max-w-2xl font-normal leading-relaxed;
+}
+
+/* About Section */
+#about {
+  position: relative;
+  z-index: 40;
+}
+
+.about-floating-banner {
+  min-width: 65vw;
+  max-width: 65vw;
+  height: 10vh;
+  background-color: var(--bg-primary);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -10vh;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border-radius: 2rem 2rem 0rem 0rem;
+}
+
+.tomat-sarden {
+  position: absolute;
+  width: 35vw;
+  bottom: -35%;
+  left: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5));
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sarden-sarden {
+  position: absolute;
+  right: 0;
+  bottom: -60%;
+  width: 40vw;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.bulat-berputar {
+  position: absolute;
+  width: 100vw;
+  height: 100vw;
+  bottom: -50vw;
+  z-index: -100;
+  border-radius: 50%;
+  border: dashed 5px rgba(255, 255, 255, 0.1);
+}
+
+.bulat-berputar::after {
+  content: "";
+  position: absolute;
+  width: 100vw;
+  height: 100vw;
+  scale: 120%;
+  bottom: 0vw;
+  z-index: -100;
+  border-radius: 50%;
+  border: dashed 5px rgba(255, 255, 255, 0.1);
+}
+
+.bulat-berputar::before {
+  content: "";
+  position: absolute;
+  width: 100vw;
+  height: 100vw;
+  scale: 140%;
+  bottom: 0vw;
+  z-index: -100;
+  border-radius: 50%;
+  border: dashed 5px rgba(255, 255, 255, 0.1);
+}
