@@ -335,7 +335,7 @@
             <div class="product-img-wrap">
               <span class="product-badge">Per Dus</span>
               <img
-                src="assets/images/kalengsardenpolijesippengensardenpakenasitambahsambelmakanpakekerupukikanaselijemberjosjismantapbujang.png"
+                src="assets/images/produk/kalengsardenpolijesippengensardenpakenasitambahsambelmakanpakekerupukikanaselijemberjosjismantapbujang.png"
                 alt="Sarden SIP Saus Tomat" class="product-img">
             </div>
             <div class="product-info">
@@ -359,7 +359,7 @@
             <div class="product-img-wrap">
               <span class="product-badge">Per Dus</span>
               <img
-                src="assets/images/kalengsardenpolijesippengensardenpakenasitambahsambelmakanpakekerupukikanaselijemberjosjismantapbujang.png"
+                src="assets/images/produk/kalengsardenpolijesippengensardenpakenasitambahsambelmakanpakekerupukikanaselijemberjosjismantapbujang.png"
                 alt="Sarden SIP Asin" class="product-img">
             </div>
             <div class="product-info">
@@ -384,7 +384,7 @@
             <div class="product-img-wrap">
               <span class="product-badge">Per Dus</span>
               <img
-                src="assets/images/kalengsardenpolijesippengensardenpakenasitambahsambelmakanpakekerupukikanaselijemberjosjismantapbujang.png"
+                src="assets/images/produk/kalengsardenpolijesippengensardenpakenasitambahsambelmakanpakekerupukikanaselijemberjosjismantapbujang.png"
                 alt="Sarden SIP Saus Cabai" class="product-img">
             </div>
             <div class="product-info">
@@ -408,7 +408,7 @@
             <div class="product-img-wrap">
               <span class="product-badge">Per Dus</span>
               <img
-                src="assets/images/kalengsardenpolijesippengensardenpakenasitambahsambelmakanpakekerupukikanaselijemberjosjismantapbujang.png"
+                src="assets/images/produk/kalengsardenpolijesippengensardenpakenasitambahsambelmakanpakekerupukikanaselijemberjosjismantapbujang.png"
                 alt="Sarden SIP Saus Tartar" class="product-img">
             </div>
             <div class="product-info">
@@ -692,7 +692,7 @@
 
           <div class="faq-col-right">
             <div class="faq-form-card">
-              <form id="faqContactForm" class="faq-form" onsubmit="event.preventDefault();">
+              <form id="faqContactForm" class="faq-form" novalidate>
                 <div class="form-group">
                   <label for="contactName" class="form-label">Name</label>
                   <input type="text" id="contactName" name="name" class="form-input" placeholder="Your Name" required>
@@ -710,7 +710,7 @@
                 </div>
 
                 <div class="form-submit-wrap">
-                  <button type="submit" class="btn-slider btn-slider-action form-submit-btn" aria-label="Kirim Pesan">
+                  <button type="submit" class="btn-slider btn-slider-action form-submit-btn" id="faqSubmitBtn" aria-label="Kirim Pesan">
                     <div class="circle">
                       <svg class="circle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -718,9 +718,11 @@
                         <polyline points="12 5 19 12 12 19"></polyline>
                       </svg>
                     </div>
-                    <span class="btn-slider-text">Kirim</span>
+                    <span class="btn-slider-text">Kirim Pesan</span>
                   </button>
                 </div>
+
+                <div id="faqFormStatus" class="faq-form-status" style="display: none;" role="status"></div>
               </form>
             </div>
           </div>

@@ -10,7 +10,7 @@
   "use strict";
 
   const alatList = document.querySelector("#alatList");
-  const DEFAULT_IMAGE = "../assets/images/mesinpengirisikan.webp";
+  const DEFAULT_IMAGE = "../assets/images/alat/mesinpengirisikan.webp";
 
   function createAlatText(tagName, className, text) {
     const element = document.createElement(tagName);

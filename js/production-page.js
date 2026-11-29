@@ -31,6 +31,11 @@ function createProductionStage(stage, index) {
   image.alt = stage.alt || stage.judul;
   image.loading = "lazy";
   image.addEventListener("error", () => {
+    if (stage.gambar && stage.gambar.startsWith("../") && !image.dataset.retried) {
+      image.dataset.retried = "true";
+      image.src = stage.gambar.replace(/^\.\.\//, "");
+      return;
+    }
     image.remove();
     const notice = createProductionText(
       "p",
@@ -38,7 +43,7 @@ function createProductionStage(stage, index) {
       "Gambar untuk tahap ini belum tersedia.",
     );
     card.prepend(notice);
-  }, { once: true });
+  });
 
   card.append(
     image,

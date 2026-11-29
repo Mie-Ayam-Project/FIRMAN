@@ -26,7 +26,7 @@ function createProductCard(product) {
 
   const image = document.createElement("img");
   image.className = "product-img";
-  image.src = new URL(product.gambar, productRendererUrl).href;
+  image.src = product.gambar || "../../assets/images/produk/kalengsardenpolijesippengensardenpakenasitambahsambelmakanpakekerupukikanaselijemberjosjismantapbujang.png";
   image.alt = product.alt || product.judul;
   image.width = 1200;
   image.height = 1200;
@@ -35,11 +35,21 @@ function createProductCard(product) {
   image.addEventListener(
     "error",
     () => {
+      if (!image.dataset.fallbackTried) {
+        image.dataset.fallbackTried = "true";
+        if (image.src.endsWith(".png")) {
+          image.src = image.src.replace(/\.png$/, ".jpg");
+          return;
+        } else if (image.src.endsWith(".jpg")) {
+          image.src = image.src.replace(/\.jpg$/, ".png");
+          return;
+        }
+      }
       image.remove();
       imageWrap.textContent = "Gambar produk belum tersedia.";
       imageWrap.classList.add("product-img-missing");
     },
-    { once: true },
+    { once: false },
   );
   imageWrap.append(image);
 

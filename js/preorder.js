@@ -21,7 +21,7 @@
     };
 
     const DEFAULT_IMAGE =
-        "../../assets/images/kalengsardenpolijesippengensardenpakenasitambahsambelmakanpakekerupukikanaselijemberjosjismantapbujang.png";
+        "../../assets/images/produk/kalengsardenpolijesippengensardenpakenasitambahsambelmakanpakekerupukikanaselijemberjosjismantapbujang.png";
 
     const ARROW_ICON =
         '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#D33131" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>';
@@ -33,10 +33,9 @@
 
     // Daftar rekomendasi diambil dari data master Produk
     function getProductCatalog() {
-        // Path gambar di produk.js relatif ke root (../assets/...), preorder ada di page/preorder/
-        // jadi perlu adjust path: ganti "../assets/" → "../../assets/"
         function fixImgPath(src) {
             if (!src) return DEFAULT_IMAGE;
+            if (src.startsWith("../../assets/")) return src;
             return src.replace(/^\.\.\/assets\//, "../../assets/");
         }
 

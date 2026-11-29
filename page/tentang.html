@@ -23,8 +23,16 @@
         <img src="../assets/logo.svg" alt="Firman Logo" />
       </a>
       <ul class="nav-items">
-        <li>
-          <a href="../index.html#hero-section" class="nav-item">Beranda</a>
+        <li><a href="../../index.html#hero-section" class="nav-item">Beranda</a></li>
+        <li class="nav-item-dropdown dropdown">
+          <a href="../../index.html#about" class="nav-item dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Tentang
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="../../index.html#about">Detail Fish Canning</a></li>
+            <li><a class="dropdown-item" href="../produksi.html">Tahapan</a></li>
+            <li><a class="dropdown-item" href="../alat.html">Alat-Alat</a></li>
+          </ul>
         </li>
         <li class="nav-item-dropdown dropdown">
           <a href="../index.html#about" class="nav-item dropdown-toggle active" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -45,7 +53,7 @@
         <li><a href="contact.html" class="nav-item">Kontak</a></li>
       </ul>
       <div class="nav-actions">
-        <a href="../index.html#faq" class="btn-primary">Get Started</a>
+        <a href="../../index.html#faq" class="btn-primary">Get Started</a>
       </div>
       <button
         class="nav-toggle-btn"
@@ -54,22 +62,12 @@
         aria-label="Buka menu navigasi"
         aria-expanded="false"
       >
-        <svg
-          class="icon-menu"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-        >
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
-        <svg
-          class="icon-close"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-        >
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -77,15 +75,9 @@
     </nav>
 
     <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
-    <aside
-      class="mobile-nav-menu"
-      id="mobileNavMenu"
-      aria-label="Menu navigasi mobile"
-    >
+    <aside class="mobile-nav-menu" id="mobileNavMenu" aria-label="Menu navigasi mobile">
       <div class="mobile-nav-header">
-        <span class="text-sm font-bold text-gray-500 uppercase tracking-wider"
-          >Menu</span
-        >
+        <span class="text-sm font-bold text-gray-500 uppercase tracking-wider">Menu</span>
         <button
           class="nav-toggle-btn is-active"
           id="mobileNavCloseBtn"
@@ -135,11 +127,14 @@
             ><span>Kontak</span><span>&gt;</span></a
           >
         </li>
+        <li><a href="index.html" class="mobile-nav-link"><span>Produk</span><span>&gt;</span></a></li>
+        <li><a href="../../index.html#gallery" class="mobile-nav-link"><span>Galeri</span><span>&gt;</span></a></li>
+        <li><a href="../../index.html#article" class="mobile-nav-link"><span>Artikel</span><span>&gt;</span></a></li>
+        <li><a href="../../index.html#faq" class="mobile-nav-link"><span>FAQ</span><span>&gt;</span></a></li>
+        <li><a href="../contact.html" class="mobile-nav-link"><span>Kontak</span><span>&gt;</span></a></li>
       </ul>
       <div class="mobile-nav-footer">
-        <a href="../index.html#faq" class="btn-primary mobile-nav-cta"
-          >Get Started</a
-        >
+        <a href="../../index.html#faq" class="btn-primary mobile-nav-cta">Get Started</a>
       </div>
     </aside>
 
@@ -421,9 +416,9 @@
                 aria-label="Profil anggota terpilih"
               >
                 <div class="about-person-photo-frame">
-                  <img class="about-person-photo" alt="" hidden />
-                  <div class="about-person-photo-placeholder">
-                    <span>Foto belum tersedia</span>
+                  <img class="about-person-photo" src="../assets/icons/default-avatar.svg" alt="Foto Anggota" />
+                  <div class="about-person-photo-placeholder" hidden>
+                    <img src="../assets/icons/default-avatar.svg" alt="Default Avatar" class="about-person-avatar-default" />
                   </div>
                   <div class="about-person-caption">
                     <strong class="about-person-name"></strong>

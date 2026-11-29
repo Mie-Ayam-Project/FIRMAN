@@ -1,5 +1,6 @@
 const organizationChart = document.querySelector("#aboutOrganizationChart");
 const personProfile = document.querySelector("#aboutPersonProfile");
+const DEFAULT_AVATAR = "../assets/icons/default-avatar.svg";
 
 function createOrganizationNode(member) {
   const button = document.createElement("button");
@@ -40,20 +41,24 @@ function selectOrganizationMember(member) {
       node.setAttribute("aria-pressed", String(selected));
     });
 
-  photo.hidden = true;
-  photo.removeAttribute("src");
-  placeholder.hidden = false;
-
-  if (!member.foto) return;
-
   photo.alt = `Foto ${member.nama}`;
+
+  // Jika foto belum ada, gunakan default avatar kosongan siluet ala WhatsApp
+  if (!member.foto) {
+    photo.src = DEFAULT_AVATAR;
+    photo.hidden = false;
+    if (placeholder) placeholder.hidden = true;
+    return;
+  }
+
   photo.addEventListener(
     "error",
     () => {
       if (personProfile.dataset.memberId !== member.id) return;
-      photo.hidden = true;
-      placeholder.hidden = false;
-      console.error(`Foto anggota tidak dapat dimuat: ${member.foto}`);
+      photo.src = DEFAULT_AVATAR;
+      photo.hidden = false;
+      if (placeholder) placeholder.hidden = true;
+      console.warn(`Foto anggota tidak dapat dimuat, menggunakan default avatar: ${member.foto}`);
     },
     { once: true },
   );
@@ -62,7 +67,7 @@ function selectOrganizationMember(member) {
     () => {
       if (personProfile.dataset.memberId !== member.id) return;
       photo.hidden = false;
-      placeholder.hidden = true;
+      if (placeholder) placeholder.hidden = true;
     },
     { once: true },
   );

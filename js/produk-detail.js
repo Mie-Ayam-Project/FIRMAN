@@ -11,7 +11,7 @@
 
   const STORAGE_KEY_CART = "FIRMAN_PREORDER_CART";
   const DEFAULT_IMAGE =
-    "../../assets/images/kalengsardenpolijesippengensardenpakenasitambahsambelmakanpakekerupukikanaselijemberjosjismantapbujang.png";
+    "../../assets/images/produk/kalengsardenpolijesippengensardenpakenasitambahsambelmakanpakekerupukikanaselijemberjosjismantapbujang.png";
 
   const $ = (selector) => document.querySelector(selector);
   const formatRupiah = (num) =>
@@ -58,9 +58,19 @@
     const btnOrder = $("#btnOrder");
 
     if (imgEl) {
-      imgEl.src = DEFAULT_IMAGE;
+      imgEl.src = product.gambar || DEFAULT_IMAGE;
       imgEl.alt = product.alt || product.judul;
       imgEl.onerror = () => {
+        if (!imgEl.dataset.fallbackTried) {
+          imgEl.dataset.fallbackTried = "true";
+          if (imgEl.src.endsWith(".png")) {
+            imgEl.src = imgEl.src.replace(/\.png$/, ".jpg");
+            return;
+          } else if (imgEl.src.endsWith(".jpg")) {
+            imgEl.src = imgEl.src.replace(/\.jpg$/, ".png");
+            return;
+          }
+        }
         imgEl.src = DEFAULT_IMAGE;
       };
     }
