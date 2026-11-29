@@ -3,7 +3,7 @@ const tahapanProduksi = [
     id: "1",
     nomor: "01",
     judul: "Proses Penyortiran",
-    gambar: "/assets/images/Praktik-Pengalengan.jpg",
+    gambar: "../assets/images/tahapan/Praktik-Pengalengan.jpg",
     alt: "Proses penyortiran ikan sarden",
     deskripsiKartu:
       "Ikan Sarden segar dipilih berdasarkan ukuran dan kualitasnya.",
@@ -23,7 +23,7 @@ const tahapanProduksi = [
     id: "2",
     nomor: "02",
     judul: "Pengisian Kaleng",
-    gambar: "/assets/images/Pengisian Kaleng.jpg",
+    gambar: "../assets/images/tahapan/Pengisian Kaleng.jpg",
     alt: "Proses pengisian kaleng",
     deskripsiKartu: "Ikan dimasukkan ke dalam kaleng food grade secara manual",
     deskripsi: [
@@ -42,7 +42,7 @@ const tahapanProduksi = [
     id: "3",
     nomor: "03",
     judul: "Pemberian Saus",
-    gambar: "/assets/images/pemberian saus.jpg",
+    gambar: "../assets/images/tahapan/pemberian saus.jpg",
     alt: "Proses pengisian kaleng",
     deskripsiKartu:
       "Saus tomat, saus cabai, atau larutan garam ditambahkan sesuai jenis produk",
@@ -62,7 +62,7 @@ const tahapanProduksi = [
     id: "4",
     nomor: "04",
     judul: "Pengisian Kaleng",
-    gambar: "/assets/images/Proses Sterilisasi.jpg",
+    gambar: "../assets/images/tahapan/Proses Sterilisasi.jpg",
     alt: "Proses pengisian kaleng",
     deskripsiKartu: "Ikan dimasukkan ke dalam kaleng food grade secara manual",
     deskripsi: [
@@ -78,3 +78,7 @@ const tahapanProduksi = [
     ],
   },
 ];
+
+if (typeof window !== "undefined") {
+  window.tahapanProduksi = tahapanProduksi;
+}

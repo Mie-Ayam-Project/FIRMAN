@@ -15,6 +15,7 @@
   // State
   let currentPage = 1;
   const itemsPerPage = 4; // Sesuai grid asimetris 4 item per halaman
+  const SPAN_PATTERN = [7, 13, 12, 8];
   let activeIndex = -1; // Index item yang sedang dibuka di modal
 
   // Elemen DOM
@@ -40,6 +41,11 @@
     figure.setAttribute("role", "button");
     figure.setAttribute("tabindex", "0");
     figure.setAttribute("aria-label", `Buka galeri: ${item.judul}`);
+
+    // Pastikan card mendapatkan span grid asimetris yang konsisten (7, 13, 12, 8)
+    const span = SPAN_PATTERN[index % 4];
+    figure.classList.add(`gallery-span-${span}`);
+    figure.style.gridColumn = `span ${span}`;
 
     const img = document.createElement("img");
     img.src = item.gambar || DEFAULT_IMAGE;

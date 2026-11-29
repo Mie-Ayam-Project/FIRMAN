@@ -12,95 +12,88 @@
 </head>
 
 <body>
-    <nav class="main-navbar" id="navbar">
-        <a href="../../index.html#hero-section" class="nav-brand" aria-label="Firman - ke Beranda">
-            <img src="../../assets/logo.svg" alt="Firman Logo" />
-        </a>
-
-        <ul class="nav-items">
-            <li><a href="../../index.html#hero-section" class="nav-item">Beranda</a></li>
-            <li><a href="../../index.html#about" class="nav-item">Tentang</a></li>
-            <li><a href="../produk/index.html" class="nav-item">Produk</a></li>
-            <li><a href="index.html" class="nav-item active" aria-current="page">Galeri</a></li>
-            <li><a href="../berita/index.html" class="nav-item">Artikel</a></li>
-            <li><a href="../../index.html#faq" class="nav-item">FAQ</a></li>
-            <li><a href="../contact.html" class="nav-item">Kontak</a></li>
-        </ul>
-
-        <div class="nav-actions">
-            <a href="../../index.html#faq" class="btn-primary"> Get Started </a>
-        </div>
-
-        <!-- Tombol burger menu mobile -->
-        <button class="nav-toggle-btn" id="navToggleBtn" aria-label="Buka menu navigasi" aria-expanded="false">
-            <svg class="icon-menu" viewBox="0 0 24 24" fill="none">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-            <svg class="icon-close" viewBox="0 0 24 24" fill="none">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-        </button>
+ <nav class="main-navbar navbar navbar-expand-lg" id="navbar">
+      <a href="../../index.html#hero-section" class="nav-brand" aria-label="Firman - ke Beranda">
+        <img src="../../assets/logo.svg" alt="Firman Logo" />
+      </a>
+      <ul class="nav-items">
+        <li><a href="../../index.html#hero-section" class="nav-item">Beranda</a></li>
+        <li class="nav-item-dropdown dropdown">
+          <a href="../../index.html#about" class="nav-item dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Tentang
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="../../index.html#about">Detail Fish Canning</a></li>
+            <li><a class="dropdown-item" href="../produksi.html">Tahapan</a></li>
+            <li><a class="dropdown-item" href="../alat.html">Alat-Alat</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html" class="nav-item active" aria-current="page">Produk</a></li>
+        <li><a href="../../index.html#gallery" class="nav-item">Galeri</a></li>
+        <li><a href="../../index.html#article" class="nav-item">Artikel</a></li>
+        <li><a href="../../index.html#faq" class="nav-item">FAQ</a></li>
+        <li><a href="../contact.html" class="nav-item">Kontak</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="../../index.html#faq" class="btn-primary">Get Started</a>
+      </div>
+      <button
+        class="nav-toggle-btn"
+        id="navToggleBtn"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+      >
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
     </nav>
 
-    <!-- Backdrop & Drawer navigasi mobile -->
     <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
     <aside class="mobile-nav-menu" id="mobileNavMenu" aria-label="Menu navigasi mobile">
-        <div class="mobile-nav-header">
-            <span class="text-sm font-bold text-gray-500 uppercase tracking-wider">
-                Menu
-            </span>
-            <button class="nav-toggle-btn is-active" id="mobileNavCloseBtn" aria-label="Tutup menu navigasi">
-                <svg viewBox="0 0 24 24" fill="none">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-        </div>
-
-        <ul class="mobile-nav-links">
-            <li>
-                <a href="../../index.html#hero-section" class="mobile-nav-link">
-                    <span>Beranda</span><span>&gt;</span>
-                </a>
-            </li>
-            <li>
-                <a href="../../index.html#about" class="mobile-nav-link">
-                    <span>Tentang</span><span>&gt;</span>
-                </a>
-            </li>
-            <li>
-                <a href="../produk/index.html" class="mobile-nav-link">
-                    <span>Produk</span><span>&gt;</span>
-                </a>
-            </li>
-            <li>
-                <a href="index.html" class="mobile-nav-link">
-                    <span>Galeri</span><span>&gt;</span>
-                </a>
-            </li>
-            <li>
-                <a href="../berita/index.html" class="mobile-nav-link">
-                    <span>Artikel</span><span>&gt;</span>
-                </a>
-            </li>
-            <li>
-                <a href="../../index.html#faq" class="mobile-nav-link">
-                    <span>FAQ</span><span>&gt;</span>
-                </a>
-            </li>
-            <li>
-                <a href="../contact.html" class="mobile-nav-link">
-                    <span>Kontak</span><span>&gt;</span>
-                </a>
-            </li>
-        </ul>
-
-        <div class="mobile-nav-footer">
-            <a href="../../index.html#faq" class="btn-primary mobile-nav-cta"> Get Started </a>
-        </div>
+      <div class="mobile-nav-header">
+        <span class="text-sm font-bold text-gray-500 uppercase tracking-wider">Menu</span>
+        <button
+          class="nav-toggle-btn is-active"
+          id="mobileNavCloseBtn"
+          type="button"
+          aria-label="Tutup menu navigasi"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="../../index.html#hero-section" class="mobile-nav-link"><span>Beranda</span><span>&gt;</span></a></li>
+        <li class="mobile-nav-item-dropdown">
+          <button type="button" class="mobile-nav-dropdown-toggle" aria-expanded="false">
+            <span>Tentang</span>
+            <span class="chevron">&gt;</span>
+          </button>
+          <div class="mobile-nav-sublinks">
+            <a href="../../index.html#about" class="mobile-nav-sublink">Detail Fish Canning</a>
+            <a href="../produksi.html" class="mobile-nav-sublink">Tahapan</a>
+            <a href="../alat.html" class="mobile-nav-sublink">Alat-Alat</a>
+          </div>
+        </li>
+        <li><a href="index.html" class="mobile-nav-link"><span>Produk</span><span>&gt;</span></a></li>
+        <li><a href="../../index.html#gallery" class="mobile-nav-link"><span>Galeri</span><span>&gt;</span></a></li>
+        <li><a href="../../index.html#article" class="mobile-nav-link"><span>Artikel</span><span>&gt;</span></a></li>
+        <li><a href="../../index.html#faq" class="mobile-nav-link"><span>FAQ</span><span>&gt;</span></a></li>
+        <li><a href="../contact.html" class="mobile-nav-link"><span>Kontak</span><span>&gt;</span></a></li>
+      </ul>
+      <div class="mobile-nav-footer">
+        <a href="../../index.html#faq" class="btn-primary mobile-nav-cta">Get Started</a>
+      </div>
     </aside>
 
     <div class="viewport">
