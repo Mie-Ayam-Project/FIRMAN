@@ -30,7 +30,7 @@ if ("scrollRestoration" in history) {
 }
 
 window.addEventListener("scroll", () => {
-    if (!isMobileView()) {
+    if (viewport && content && !isMobileView()) {
         if (window.scrollY !== 0 || window.scrollX !== 0) {
             window.scrollTo(0, 0);
         }
