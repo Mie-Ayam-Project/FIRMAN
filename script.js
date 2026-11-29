@@ -1061,6 +1061,147 @@ if (document.readyState === "loading") {
 }
 
 // ==========================================================================
+// 📧 KONFIGURASI PENGIRIMAN EMAIL FORM FAQ (Section FAQ / Hubungi Kami)
+// GANTI EMAIL TUJUAN ASLI ANDA DI BAWAH INI:
+// ==========================================================================
+const FAQ_EMAIL_CONFIG = {
+    // 1. Ganti email di bawah ini dengan email asli Anda (penerima pesan):
+    targetEmail: "politeknik@polije.ac.id", // <-- GANTI DENGAN EMAIL ASLI ANDA DI SINI
+
+    // 2. (Opsional) Access Key Web3Forms jika ingin menggunakan layanan Web3Forms:
+    web3formsAccessKey: "" // <-- OPSIONAL: Masukkan Access Key Web3Forms di sini jika ada
+};
+
+function initFaqContactForm() {
+    const form = $("#faqContactForm");
+    if (!form) return;
+
+    const statusEl = $("#faqFormStatus");
+    const submitBtn = $("#faqSubmitBtn") || form.querySelector("button[type='submit']");
+    const btnText = submitBtn ? submitBtn.querySelector(".btn-slider-text") : null;
+    const defaultBtnText = btnText ? btnText.textContent : "Kirim Pesan";
+
+    function showStatus(type, message) {
+        if (!statusEl) return;
+        statusEl.className = `faq-form-status is-${type}`;
+        statusEl.textContent = message;
+        statusEl.style.display = "block";
+        if (typeof setBodyHeight === "function") setBodyHeight();
+    }
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const nameInput = $("#contactName");
+        const emailInput = $("#contactEmail");
+        const messageInput = $("#contactMessage");
+
+        const name = nameInput ? nameInput.value.trim() : "";
+        const email = emailInput ? emailInput.value.trim() : "";
+        const message = messageInput ? messageInput.value.trim() : "";
+
+        // Validasi fleksibel: Jika nama kosong gunakan default agar tidak menghalangi user
+        const senderName = name || "Pengunjung Website";
+
+        if (!email) {
+            showStatus("error", "Harap masukkan alamat email Anda agar kami dapat menghubungi Anda kembali.");
+            if (emailInput) emailInput.focus();
+            return;
+        }
+
+        // Cek format email dasar
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showStatus("error", "Format email belum sesuai. Contoh: nama@gmail.com");
+            if (emailInput) emailInput.focus();
+            return;
+        }
+
+        if (!message) {
+            showStatus("error", "Harap tuliskan pesan atau pertanyaan Anda.");
+            if (messageInput) messageInput.focus();
+            return;
+        }
+
+        // Tampilkan status loading
+        if (btnText) btnText.textContent = "Mengirim...";
+        if (submitBtn) submitBtn.disabled = true;
+        showStatus("loading", "Sedang mengirim pesan langsung ke email, mohon tunggu sebentar...");
+
+        const targetEmail = (FAQ_EMAIL_CONFIG.targetEmail || "politeknik@polije.ac.id").trim();
+
+        // Pilihan 1: Jika user mengisi Web3Forms Access Key
+        if (FAQ_EMAIL_CONFIG.web3formsAccessKey && FAQ_EMAIL_CONFIG.web3formsAccessKey.trim() !== "") {
+            try {
+                const response = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        access_key: FAQ_EMAIL_CONFIG.web3formsAccessKey.trim(),
+                        name: senderName,
+                        email: email,
+                        message: message,
+                        subject: `Pesan Baru dari ${senderName} (Website FIRMAN POLIJE)`,
+                        from_name: "Website FIRMAN POLIJE"
+                    })
+                });
+
+                const result = await response.json();
+                if (response.ok && result.success) {
+                    showStatus("success", "✓ Pesan Anda berhasil terkirim langsung! Terima kasih, kami akan segera merespons.");
+                    form.reset();
+                    return;
+                }
+            } catch (err) {
+                console.warn("[FaqForm] Web3Forms gagal, mencoba pengiriman FormSubmit:", err);
+            }
+        }
+
+        // Pilihan 2: Pengiriman otomatis langsung via FormSubmit (Gratis, tanpa API key, langsung kirim)
+        try {
+            const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    name: senderName,
+                    email: email,
+                    message: message,
+                    _subject: `Pesan Baru dari ${senderName} (Website FIRMAN TEFA Canning)`,
+                    _captcha: "false",
+                    _template: "table"
+                })
+            });
+
+            const result = await response.json();
+            if (response.ok && (result.success === "true" || result.success === true || result.message)) {
+                showStatus("success", "✓ Pesan Anda berhasil terkirim otomatis! Terima kasih, kami akan segera menghubungi Anda.");
+                form.reset();
+            } else {
+                throw new Error(result.message || "Gagal mengirim pesan.");
+            }
+        } catch (err) {
+            console.error("[FaqForm] Pengiriman gagal:", err);
+            showStatus("error", "Gagal mengirim pesan otomatis karena kendala koneksi internet. Silakan periksa jaringan Anda lalu coba lagi.");
+        } finally {
+            if (btnText) btnText.textContent = defaultBtnText;
+            if (submitBtn) submitBtn.disabled = false;
+        }
+    });
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFaqContactForm);
+} else {
+    initFaqContactForm();
+}
+
+// ==========================================================================
 // Sinkronisasi Section Artikel / Berita Beranda (js/data/berita.js)
 // ==========================================================================
 function initHomeArticles() {

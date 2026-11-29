@@ -9,7 +9,7 @@ const alat = [
   {
     id: "1",
     judul: "Mesin Pemotong & Pengiris Ikan (Fish Cutter)",
-    gambar: "../assets/images/mesinpengirisikan.webp",
+    gambar: "../assets/images/alat/mesinpengirisikan.webp",
     alt: "Mesin pemotong dan pengiris ikan sarden lemuru",
     deskripsi: [
       "Digunakan untuk memotong kepala, ekor, dan membagi ikan lemuru segar menjadi potongan seragam sesuai tinggi kaleng secara presisi.",
@@ -28,7 +28,7 @@ const alat = [
   {
     id: "2",
     judul: "Mesin Pencuci Ikan (Brush Type Washer)",
-    gambar: "../assets/images/Sanitary-Food-Processing-Line 1.jpg",
+    gambar: "../assets/images/alat/Sanitary-Food-Processing-Line 1.jpg",
     alt: "Mesin pencuci ikan berputar dengan semprotan air bertekanan",
     deskripsi: [
       "Membersihkan ikan dari sisa darah, lendir, dan sisik menggunakan air mengalir bertekanan serta sikat putar bertekstur lembut.",
@@ -47,7 +47,7 @@ const alat = [
   {
     id: "3",
     judul: "Exhaust Box (Mesin Exhausting Uap Panas)",
-    gambar: "../assets/images/Praktik-Pengalengan.jpg",
+    gambar: "../assets/images/alat/Praktik-Pengalengan.jpg",
     alt: "Exhaust box pemanas uap untuk mengeluarkan udara dari kaleng",
     deskripsi: [
       "Berfungsi menaikkan suhu isi kaleng dan mendesak udara serta oksigen keluar sebelum proses penutupan kaleng (seaming) dilakukan.",
@@ -66,7 +66,7 @@ const alat = [
   {
     id: "4",
     judul: "Mesin Penutup Kaleng (Automatic Can Seamer)",
-    gambar: "../assets/images/alat-hero.webp",
+    gambar: "../assets/images/alat/alat-hero.webp",
     alt: "Mesin penutup kaleng otomatis double seaming",
     deskripsi: [
       "Mesin presisi tinggi yang melakukan pelipatan ganda (double seaming) antara flange badan kaleng dan tutup kaleng secara hermetis kedap udara.",
@@ -85,7 +85,7 @@ const alat = [
   {
     id: "5",
     judul: "Retort Autoclave Sterilizer (Sterilisasi Tekanan)",
-    gambar: "../assets/images/Praktik-Pengalengan.jpg",
+    gambar: "../assets/images/alat/Praktik-Pengalengan.jpg",
     alt: "Mesin retort autoclave sterilisasi uap bertekanan tinggi",
     deskripsi: [
       "Unit sterilisasi termal komersial bertekanan tinggi untuk menginaktivasi seluruh mikroorganisme patogen dan spora tahan panas (Clostridium botulinum).",
@@ -102,6 +102,11 @@ const alat = [
     ],
   },
 ];
+
+// Pasang ke window agar dapat diakses global
+if (typeof window !== "undefined") {
+  window.alat = alat;
+}
 
 // Kompatibilitas environment node/module jika ada
 if (typeof module !== "undefined" && module.exports) {

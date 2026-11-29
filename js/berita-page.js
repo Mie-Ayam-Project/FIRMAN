@@ -393,11 +393,12 @@
    * Inisialisasi event listener search bar dan filter
    */
   function initEvents() {
-    // Form submit (Manual search saat klik tombol search atau tekan Enter)
+    // Form submit: Pencarian manual hanya dieksekusi saat klik tombol search atau tekan Enter
     if (searchForm) {
       searchForm.addEventListener("submit", (e) => {
         e.preventDefault();
         if (searchInput) searchQuery = searchInput.value;
+        if (categorySelect) selectedCategory = categorySelect.value;
         currentPage = 1;
         applyFilters();
 
@@ -405,15 +406,6 @@
         if (beritaListSection) {
           beritaListSection.scrollIntoView({ behavior: "smooth", block: "start" });
         }
-      });
-    }
-
-    // Dropdown filter kategori
-    if (categorySelect) {
-      categorySelect.addEventListener("change", () => {
-        selectedCategory = categorySelect.value;
-        currentPage = 1;
-        applyFilters();
       });
     }
   }
