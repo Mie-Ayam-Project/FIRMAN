@@ -94,8 +94,9 @@ function createProductCard(product) {
   action.append(arrow);
   bottom.append(action);
 
-  imageWrap.style.cursor = "pointer";
-  imageWrap.addEventListener("click", () => {
+  card.style.cursor = "pointer";
+  card.addEventListener("click", (e) => {
+    if (e.target.closest("a, button")) return;
     window.location.href = action.href;
   });
 
@@ -125,6 +126,16 @@ function renderProducts(page) {
       .slice(start, start + productsPerPage)
       .map(createProductCard),
   );
+
+  if (totalPages <= 1) {
+    productPagination.replaceChildren();
+    productPagination.hidden = true;
+    productPagination.style.display = "none";
+    return;
+  }
+
+  productPagination.hidden = false;
+  productPagination.style.display = "";
 
   const controls = [
     createPaginationButton("‹", currentPage - 1, "Halaman sebelumnya", currentPage === 1),

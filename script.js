@@ -1070,16 +1070,9 @@ if (document.readyState === "loading") {
     initFaqAccordion();
 }
 
-// ==========================================================================
-// 📧 KONFIGURASI PENGIRIMAN EMAIL FORM FAQ (Section FAQ / Hubungi Kami)
-// GANTI EMAIL TUJUAN ASLI ANDA DI BAWAH INI:
-// ==========================================================================
+// konfigurasi email tujuan form FAQ
 const FAQ_EMAIL_CONFIG = {
-    // 1. Ganti email di bawah ini dengan email asli Anda (penerima pesan):
-    targetEmail: "politeknik@polije.ac.id", // <-- GANTI DENGAN EMAIL ASLI ANDA DI SINI
-
-    // 2. (Opsional) Access Key Web3Forms jika ingin menggunakan layanan Web3Forms:
-    web3formsAccessKey: "" // <-- OPSIONAL: Masukkan Access Key Web3Forms di sini jika ada
+    targetEmail: "projectmieayam@gmail.com"
 };
 
 function initFaqContactForm() {
@@ -1118,7 +1111,7 @@ function initFaqContactForm() {
         if (typeof setBodyHeight === "function") setBodyHeight();
     }
 
-    form.addEventListener("submit", async (e) => {
+    form.addEventListener("submit", (e) => {
         e.preventDefault();
 
         const nameInput = $("#contactName");
@@ -1155,92 +1148,24 @@ function initFaqContactForm() {
             return;
         }
 
-        // Tampilkan status loading
-        if (btnText) btnText.textContent = "Mengirim...";
-        if (submitBtn) submitBtn.disabled = true;
-        showStatus("loading", "Sedang mengirim pesan langsung ke email, mohon tunggu sebentar...");
+        const targetEmail = (FAQ_EMAIL_CONFIG.targetEmail || "projectmieayam@gmail.com").trim();
+        const subject = `Pesan Baru dari ${senderName} (Website FIRMAN TEFA Canning)`;
+        const body = `Nama: ${senderName}\nEmail: ${email}\n\nPesan:\n${message}`;
+        const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-        const targetEmail = (FAQ_EMAIL_CONFIG.targetEmail || "politeknik@polije.ac.id").trim();
+        window.location.href = mailtoUrl;
 
-        function handleSuccessAnimation() {
-            showStatus("success", "✓ Pesan Anda berhasil terkirim otomatis! Terima kasih, kami akan segera menghubungi Anda.");
-            form.reset();
+        showStatus("success", "Membuka aplikasi email Anda untuk mengirim pesan...");
+        form.reset();
 
-            // Efek sukses pada button slider
-            if (submitBtn) submitBtn.classList.add("is-success");
-            if (btnText) btnText.textContent = "Terkirim ✓";
+        if (submitBtn) submitBtn.classList.add("is-success");
+        if (btnText) btnText.textContent = "Terkirim ✓";
 
-            // Animasi kembali ke posisi awal setelah user melihat konfirmasi
-            setTimeout(() => {
-                if (submitBtn) {
-                    submitBtn.classList.remove("is-success");
-                    submitBtn.disabled = false;
-                }
-                resetSliderBtn();
-                if (btnText) btnText.textContent = defaultBtnText;
-            }, 850);
-        }
-
-        // Pilihan 1: Jika user mengisi Web3Forms Access Key
-        if (FAQ_EMAIL_CONFIG.web3formsAccessKey && FAQ_EMAIL_CONFIG.web3formsAccessKey.trim() !== "") {
-            try {
-                const response = await fetch("https://api.web3forms.com/submit", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json"
-                    },
-                    body: JSON.stringify({
-                        access_key: FAQ_EMAIL_CONFIG.web3formsAccessKey.trim(),
-                        name: senderName,
-                        email: email,
-                        message: message,
-                        subject: `Pesan Baru dari ${senderName} (Website FIRMAN POLIJE)`,
-                        from_name: "Website FIRMAN POLIJE"
-                    })
-                });
-
-                const result = await response.json();
-                if (response.ok && result.success) {
-                    handleSuccessAnimation();
-                    return;
-                }
-            } catch (err) {
-                console.warn("[FaqForm] Web3Forms gagal, mencoba pengiriman FormSubmit:", err);
-            }
-        }
-
-        // Pilihan 2: Pengiriman otomatis langsung via FormSubmit (Gratis, tanpa API key, langsung kirim)
-        try {
-            const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify({
-                    name: senderName,
-                    email: email,
-                    message: message,
-                    _subject: `Pesan Baru dari ${senderName} (Website FIRMAN TEFA Canning)`,
-                    _captcha: "false",
-                    _template: "table"
-                })
-            });
-
-            const result = await response.json();
-            if (response.ok && (result.success === "true" || result.success === true || result.message)) {
-                handleSuccessAnimation();
-            } else {
-                throw new Error(result.message || "Gagal mengirim pesan.");
-            }
-        } catch (err) {
-            console.error("[FaqForm] Pengiriman gagal:", err);
-            showStatus("error", "Gagal mengirim pesan otomatis karena kendala koneksi internet. Silakan periksa jaringan Anda lalu coba lagi.");
-            if (submitBtn) submitBtn.disabled = false;
+        setTimeout(() => {
+            if (submitBtn) submitBtn.classList.remove("is-success");
             resetSliderBtn();
             if (btnText) btnText.textContent = defaultBtnText;
-        }
+        }, 850);
     });
 }
 
@@ -1472,3 +1397,13 @@ if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", updateDisplayScale);
     }
 })();
+
+// klik seluruh area card produk menuju halaman detail
+document.addEventListener("click", (e) => {
+    const card = e.target.closest(".product-card");
+    if (!card || e.target.closest("a, button")) return;
+    const actionLink = card.querySelector(".product-action-btn");
+    if (actionLink && actionLink.href) {
+        window.location.href = actionLink.href;
+    }
+});
