@@ -163,6 +163,24 @@ button,
   }
 }
 
+.no-momentum-scroll .viewport {
+  position: static !important;
+  width: 100% !important;
+  height: auto !important;
+  overflow: visible !important;
+  contain: none !important;
+  touch-action: auto !important;
+}
+
+.no-momentum-scroll .content {
+  position: static !important;
+  transform: none !important;
+  will-change: auto !important;
+  height: auto !important;
+  perspective: none !important;
+  -webkit-perspective: none !important;
+}
+
 .main-navbar,
 #navbar.navbar,
 .main-navbar.navbar {

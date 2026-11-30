@@ -1,11 +1,20 @@
 const $ = (el) => document.querySelector(el);
 const $$ = (el) => document.querySelectorAll(el);
 
-// Media query yang sinkron dengan CSS (@media (max-width: 768px))
+const ENABLE_MOMENTUM_SCROLL = true;
+
 const mobileQuery = window.matchMedia("(max-width: 768px)");
 
 function isMobileView() {
     return mobileQuery.matches;
+}
+
+function isNativeScrollMode() {
+    return !ENABLE_MOMENTUM_SCROLL || isMobileView();
+}
+
+if (!ENABLE_MOMENTUM_SCROLL) {
+    document.documentElement.classList.add("no-momentum-scroll");
 }
 
 const viewport = $(".viewport");
@@ -16,7 +25,7 @@ if (viewport) {
     viewport.scrollTop = 0;
     viewport.scrollLeft = 0;
     viewport.addEventListener("scroll", () => {
-        if (!isMobileView()) {
+        if (!isNativeScrollMode()) {
             if (viewport.scrollTop !== 0 || viewport.scrollLeft !== 0) {
                 viewport.scrollTop = 0;
                 viewport.scrollLeft = 0;
@@ -30,7 +39,7 @@ if ("scrollRestoration" in history) {
 }
 
 window.addEventListener("scroll", () => {
-    if (viewport && content && !isMobileView()) {
+    if (viewport && content && !isNativeScrollMode()) {
         if (window.scrollY !== 0 || window.scrollX !== 0) {
             window.scrollTo(0, 0);
         }
@@ -379,8 +388,8 @@ class SmoothScroller {
 let scroller = null;
 
 function syncScrollMode() {
-    if (isMobileView()) {
-        // Mobile / Small Screen: 100% Native Scrolling
+    if (isNativeScrollMode()) {
+        // Mobile / Momentum scroll dimatikan: 100% Native Scrolling
         document.body.style.height = "auto";
         if (content) {
             content.style.transform = "none";
@@ -405,7 +414,7 @@ mobileQuery.addEventListener("change", () => {
 
 // Mobile hash on-load handling
 const checkMobileHashOnLoad = () => {
-    if (!isMobileView()) return;
+    if (!isNativeScrollMode()) return;
     const hash = window.location.hash;
     if (!hash || hash === "#") return;
     const targetEl = document.querySelector(hash);
@@ -420,14 +429,14 @@ const checkMobileHashOnLoad = () => {
     }
 };
 
-if (isMobileView()) {
+if (isNativeScrollMode()) {
     checkMobileHashOnLoad();
 }
 window.addEventListener("load", checkMobileHashOnLoad, { passive: true });
 window.addEventListener("hashchange", checkMobileHashOnLoad, { passive: true });
 
 function setBodyHeight() {
-    if (scroller && !isMobileView()) scroller.updateBounds();
+    if (scroller && !isNativeScrollMode()) scroller.updateBounds();
 }
 
 // mobile navbar menu toggle
