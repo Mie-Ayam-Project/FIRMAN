@@ -45,7 +45,7 @@
     let currentQty = 1;
 
     // Update meta & DOM detail produk
-    document.title = `${product.judul} — TEFA Fish Canning POLIJE`;
+    document.title = `${product.judul} | TEFA Fish Canning Polije`;
 
     const imgEl = $("#productDetailImg");
     const titleEl = $("#productDetailTitle");

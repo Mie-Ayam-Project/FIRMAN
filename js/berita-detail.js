@@ -32,7 +32,7 @@
     const article = berita.find((item) => String(item.id) === String(newsId)) || berita[0];
 
     // Update document title
-    document.title = `${article.judul} — TEFA Fish Canning POLIJE`;
+    document.title = `${article.judul} | TEFA Fish Canning Polije`;
 
     // Update elemen detail utama
     const catEl = $("#detailCategory");

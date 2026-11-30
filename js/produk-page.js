@@ -90,7 +90,7 @@ function createProductCard(product) {
   arrow.src = new URL("../assets/icons/arrow-up-right.svg", productRendererUrl).href;
   arrow.alt = "";
   arrow.setAttribute("aria-hidden", "true");
-  arrow.className = "w-3.5 h-3.5 brightness-0 invert";
+  arrow.className = "product-action-icon";
   action.append(arrow);
   bottom.append(action);
 
