@@ -390,9 +390,33 @@
   }
 
   /**
+   * Sinkronkan opsi dropdown kategori dari data berita
+   */
+  function populateCategories() {
+    if (!categorySelect || typeof berita === "undefined" || !Array.isArray(berita)) return;
+
+    const categories = [...new Set(berita.map((item) => item.kategori).filter(Boolean))];
+    categorySelect.innerHTML = '<option value="">Semua Kategori</option>';
+    categories.forEach((cat) => {
+      const opt = document.createElement("option");
+      opt.value = cat;
+      opt.textContent = cat;
+      categorySelect.appendChild(opt);
+    });
+  }
+
+  /**
    * Inisialisasi event listener search bar dan filter
    */
   function initEvents() {
+    if (categorySelect) {
+      categorySelect.addEventListener("change", () => {
+        selectedCategory = categorySelect.value;
+        currentPage = 1;
+        applyFilters();
+      });
+    }
+
     // Form submit: Pencarian manual hanya dieksekusi saat klik tombol search atau tekan Enter
     if (searchForm) {
       searchForm.addEventListener("submit", (e) => {
@@ -423,6 +447,7 @@
       return;
     }
 
+    populateCategories();
     initEvents();
     applyFilters();
   }

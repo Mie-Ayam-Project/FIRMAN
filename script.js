@@ -1,7 +1,7 @@
 const $ = (el) => document.querySelector(el);
 const $$ = (el) => document.querySelectorAll(el);
 
-const ENABLE_MOMENTUM_SCROLL = false;
+const ENABLE_MOMENTUM_SCROLL = true;
 
 const mobileQuery = window.matchMedia("(max-width: 768px)");
 
@@ -875,7 +875,6 @@ function initGalleryFanCarousel() {
                             <img id="galeriModalImg" src="" alt="" />
                             <div class="galeri-modal-caption">
                                 <div class="galeri-modal-meta">
-                                    <span class="galeri-modal-badge" id="galeriModalCategory">Produksi</span>
                                     <span class="galeri-modal-counter" id="galeriModalCounter">1 / 5</span>
                                 </div>
                                 <h3 id="galeriModalTitle">Judul Dokumentasi</h3>
@@ -916,7 +915,6 @@ function initGalleryFanCarousel() {
         const img = $("#galeriModalImg");
         const title = $("#galeriModalTitle");
         const desc = $("#galeriModalDesc");
-        const cat = $("#galeriModalCategory");
         const counter = $("#galeriModalCounter");
 
         if (img) {
@@ -925,7 +923,6 @@ function initGalleryFanCarousel() {
         }
         if (title) title.textContent = item.judul;
         if (desc) desc.textContent = item.deskripsi || "";
-        if (cat) cat.textContent = item.kategori || "Galeri TEFA";
         if (counter) counter.textContent = `${(modalActiveIndex % totalItems) + 1} / ${totalItems}`;
     }
 

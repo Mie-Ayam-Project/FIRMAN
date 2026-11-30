@@ -233,7 +233,6 @@
               <img id="galeriModalImg" src="" alt="" />
               <div class="galeri-modal-caption">
                 <div class="galeri-modal-meta">
-                  <span class="galeri-modal-badge" id="galeriModalCategory">Produksi</span>
                   <span class="galeri-modal-counter" id="galeriModalCounter">1 / 12</span>
                 </div>
                 <h3 id="galeriModalTitle">Judul Dokumentasi</h3>
@@ -296,7 +295,6 @@
     const img = $("#galeriModalImg");
     const title = $("#galeriModalTitle");
     const desc = $("#galeriModalDesc");
-    const cat = $("#galeriModalCategory");
     const counter = $("#galeriModalCounter");
 
     if (img) {
@@ -305,7 +303,6 @@
     }
     if (title) title.textContent = item.judul;
     if (desc) desc.textContent = item.deskripsi || "";
-    if (cat) cat.textContent = item.kategori || "Galeri TEFA";
     if (counter) counter.textContent = `${activeIndex + 1} / ${galeri.length}`;
   }
 
