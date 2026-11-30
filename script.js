@@ -1,7 +1,7 @@
 const $ = (el) => document.querySelector(el);
 const $$ = (el) => document.querySelectorAll(el);
 
-const ENABLE_MOMENTUM_SCROLL = true;
+const ENABLE_MOMENTUM_SCROLL = false;
 
 const mobileQuery = window.matchMedia("(max-width: 768px)");
 
