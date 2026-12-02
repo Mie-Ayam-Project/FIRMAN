@@ -7,7 +7,7 @@ const Produk = [
     alt: "Sarden SIP Saus Tomat",
     deskripsi:
       "Perpaduan ikan sarden dan saus tomat dengan cita rasa khas yang nikmat.",
-    harga: "Rp 20.000",
+    harga: "Rp 25.000",
   },
   {
     id: "2",
@@ -17,7 +17,7 @@ const Produk = [
     alt: "Sarden SIP Asin",
     deskripsi:
       "Olahan ikan sarden dengan cita rasa asin gurih, cocok untuk pendamping hidangan.",
-    harga: "Rp 20.000",
+    harga: "Rp 25.000",
   },
   {
     id: "3",
@@ -27,7 +27,7 @@ const Produk = [
     alt: "Sarden SIP Saus Cabai",
     deskripsi:
       "Ikan sarden dengan saus cabai bercita rasa pedas yang menggugah selera.",
-    harga: "Rp 20.000",
+    harga: "Rp 25.000",
   },
   {
     id: "4",
@@ -37,7 +37,7 @@ const Produk = [
     alt: "Sarden SIP Saus Tartar",
     deskripsi:
       "Olahan sarden dengan saus tartar yang menghasilkan rasa berbeda.",
-    harga: "Rp 20.000",
+    harga: "Rp 25.000",
   },
 ];
 

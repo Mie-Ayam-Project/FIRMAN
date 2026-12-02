@@ -41,7 +41,7 @@
 
         if (typeof Produk !== "undefined" && Array.isArray(Produk) && Produk.length > 0) {
             return Produk.map((p) => {
-                const unitPrice = parseInt(String(p.harga).replace(/\D/g, ""), 10) || 20000;
+                const unitPrice = parseInt(String(p.harga).replace(/\D/g, ""), 10) || 25000;
                 return {
                     id: Number(p.id) || Date.now(),
                     name: p.judul,
@@ -52,10 +52,10 @@
             });
         }
         return [
-            { id: 1, name: "Sarden SIP Saus Tomat", price: 480000, img: DEFAULT_IMAGE, desc: "Sehat, lezat dan bergizi, pilihan terbaik olahan sarden TEFA POLIJE" },
-            { id: 2, name: "Sarden SIP Asin",       price: 480000, img: DEFAULT_IMAGE, desc: "Olahan ikan sarden dengan cita rasa asin gurih." },
-            { id: 3, name: "Sarden SIP Saus Cabai", price: 480000, img: DEFAULT_IMAGE, desc: "Ikan sarden bercita rasa pedas yang menggugah selera." },
-            { id: 4, name: "Sarden SIP Saus Tartar",price: 480000, img: DEFAULT_IMAGE, desc: "Saus tartar yang menghadirkan variasi rasa berbeda." },
+            { id: 1, name: "Sarden SIP Saus Tomat", price: 600000, img: DEFAULT_IMAGE, desc: "Sehat, lezat dan bergizi, pilihan terbaik olahan sarden TEFA POLIJE" },
+            { id: 2, name: "Sarden SIP Asin",       price: 600000, img: DEFAULT_IMAGE, desc: "Olahan ikan sarden dengan cita rasa asin gurih." },
+            { id: 3, name: "Sarden SIP Saus Cabai", price: 600000, img: DEFAULT_IMAGE, desc: "Ikan sarden bercita rasa pedas yang menggugah selera." },
+            { id: 4, name: "Sarden SIP Saus Tartar",price: 600000, img: DEFAULT_IMAGE, desc: "Saus tartar yang menghadirkan variasi rasa berbeda." },
         ];
     }
 
@@ -213,7 +213,7 @@
         const totalPriceEl = $("#checkoutTotalPrice");
         const totalQty = cart.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
         const totalPrice = cart.reduce((sum, item) => {
-            const p = Number(item.price) || 480000;
+            const p = Number(item.price) || 600000;
             const dusPrice = p < 100000 ? p * 24 : p;
             return sum + dusPrice * (Number(item.qty) || 0);
         }, 0);

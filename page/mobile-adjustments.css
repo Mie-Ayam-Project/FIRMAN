@@ -1,0 +1,39 @@
+@media (max-width: 639px) {
+  .hero-showcase-section .kaleng-tengah {
+    transform: translateX(-50%) scale(0.96);
+  }
+
+  .hero-showcase-section .kaleng-kiri {
+    transform: translateX(calc((50% + 65px) * -1)) translateY(0.5rem) scale(0.78) rotate(-5deg);
+  }
+
+  .hero-showcase-section .kaleng-kanan {
+    transform: translateX(calc((50% - 65px) * -1)) translateY(0.5rem) scale(0.78) rotate(5deg);
+  }
+
+  .hero-showcase-section .kaleng-sarden:hover .kaleng-tengah {
+    transform: translateX(-50%) translateY(-0.625rem) scale(0.98);
+  }
+
+  .hero-showcase-section .kaleng-sarden:hover .kaleng-kiri {
+    transform: translateX(calc((50% + 70px) * -1)) translateY(0.25rem) scale(0.82) rotate(-7deg);
+  }
+
+  .hero-showcase-section .kaleng-sarden:hover .kaleng-kanan {
+    transform: translateX(calc((50% - 70px) * -1)) translateY(0.25rem) scale(0.82) rotate(7deg);
+  }
+
+}
+
+@media (max-width: 900px) {
+  .produk-detail-container {
+    padding-top: 108px;
+  }
+}
+
+@media (max-width: 640px) {
+  .checkout {
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    padding-top: 20px;
+  }
+}

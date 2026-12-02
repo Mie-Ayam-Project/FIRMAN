@@ -20,7 +20,7 @@
   function parseNumericPrice(priceStr) {
     if (typeof priceStr === "number") return priceStr;
     const cleaned = String(priceStr || "").replace(/\D/g, "");
-    return Number(cleaned) || 20000;
+    return Number(cleaned) || 25000;
   }
 
   function initProductDetail() {

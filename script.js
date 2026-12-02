@@ -9,40 +9,24 @@ function isMobileView() {
     return mobileQuery.matches;
 }
 
-function isNativeScrollMode() {
-    return !ENABLE_MOMENTUM_SCROLL || isMobileView();
+function usesMomentumScroll() {
+    return ENABLE_MOMENTUM_SCROLL && !isMobileView();
 }
 
 if (!ENABLE_MOMENTUM_SCROLL) {
     document.documentElement.classList.add("no-momentum-scroll");
 }
 
-const viewport = $(".viewport");
 const content = $(".content");
 const navbar = $("#navbar");
-
-if (viewport) {
-    viewport.scrollTop = 0;
-    viewport.scrollLeft = 0;
-    viewport.addEventListener("scroll", () => {
-        if (!isNativeScrollMode()) {
-            if (viewport.scrollTop !== 0 || viewport.scrollLeft !== 0) {
-                viewport.scrollTop = 0;
-                viewport.scrollLeft = 0;
-            }
-        }
-    }, { passive: false });
-}
 
 if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual";
 }
 
 window.addEventListener("scroll", () => {
-    if (viewport && content && !isNativeScrollMode()) {
-        if (window.scrollY !== 0 || window.scrollX !== 0) {
-            window.scrollTo(0, 0);
-        }
+    if (scroller) {
+        scroller.syncPosition(window.scrollY);
     } else {
         updateGlobalNavbar(window.scrollY);
     }
@@ -57,30 +41,16 @@ function updateGlobalNavbar(y) {
     }
 }
 
-// Helper untuk menghitung jarak absolut suatu elemen dari puncak kontainer (.content)
-function getElementContentOffset(el, containerEl) {
-    let top = 0;
-    let curr = el;
-    while (curr && curr !== containerEl && curr !== document.body) {
-        top += curr.offsetTop || 0;
-        curr = curr.offsetParent;
-    }
-    return top;
-}
-
 class SmoothScroller {
     constructor() {
-        this.viewport = $(".viewport");
         this.content = $(".content");
         this.navbar = $("#navbar");
-        this.currentY = 0;
-        this.targetY = 0;
+        this.currentY = window.scrollY;
+        this.targetY = this.currentY;
         this.maxScroll = 0;
         this.decay = 8.5;
         this.lastTime = performance.now();
         this.rafId = null;
-        this.isScrolling = false;
-        this.touchStartY = 0;
         this.scrollListeners = new Set();
         this.resizeObserver = null;
 
@@ -89,18 +59,11 @@ class SmoothScroller {
     }
 
     init() {
-        if (this.viewport) {
-            this.viewport.scrollTop = 0;
-            this.viewport.scrollLeft = 0;
-        }
-        if (this.content) {
-            this.content.scrollTop = 0;
-            this.content.scrollLeft = 0;
-        }
-        window.scrollTo(0, 0);
-
         this.updateBounds(false);
-        this.applyTransform(0);
+        this.currentY = Math.min(this.currentY, this.maxScroll);
+        this.targetY = this.currentY;
+        this.applyScroll(this.currentY);
+        this.updateNavbar(this.currentY);
 
         window.addEventListener("resize", () => this.updateBounds(true), { passive: true });
 
@@ -123,24 +86,6 @@ class SmoothScroller {
         window.addEventListener("wheel", (e) => this.onWheel(e), { passive: false });
         window.addEventListener("keydown", (e) => this.onKeyDown(e));
 
-        window.addEventListener("touchstart", (e) => {
-            if (isMobileView()) return;
-            if (e.touches && e.touches.length === 1) {
-                this.touchStartY = e.touches[0].clientY;
-            }
-        }, { passive: true });
-
-        window.addEventListener("touchmove", (e) => {
-            if (isMobileView()) return;
-            if (e.touches && e.touches.length === 1) {
-                const touchY = e.touches[0].clientY;
-                const delta = this.touchStartY - touchY;
-                this.touchStartY = touchY;
-                this.targetY += delta * 1.2;
-                this.clampTarget();
-            }
-        }, { passive: true });
-
         this.bindAnchorLinks();
         this.checkInitialHash();
     }
@@ -151,31 +96,20 @@ class SmoothScroller {
 
         const run = () => {
             if (isMobileView()) return;
-            if (this.viewport) {
-                this.viewport.scrollTop = 0;
-                this.viewport.scrollLeft = 0;
-            }
-            if (this.content) {
-                this.content.scrollTop = 0;
-                this.content.scrollLeft = 0;
-            }
-            window.scrollTo(0, 0);
-
             this.updateBounds(false);
 
             const targetEl = document.querySelector(hash);
             if (!targetEl) return;
 
-            const offsetTop = getElementContentOffset(targetEl, this.content);
             const navbarHeight = this.navbar ? this.navbar.offsetHeight : 0;
             const targetPos = Math.max(0, Math.min(
-                Math.round(offsetTop - navbarHeight),
+                Math.round(targetEl.getBoundingClientRect().top + window.scrollY - navbarHeight),
                 this.maxScroll
             ));
 
             this.currentY = targetPos;
             this.targetY = targetPos;
-            this.applyTransform(targetPos);
+            this.applyScroll(targetPos);
             this.updateNavbar(targetPos);
         };
 
@@ -189,24 +123,43 @@ class SmoothScroller {
 
     updateBounds(clamp = true) {
         if (!this.content || isMobileView()) return;
-        if (this.viewport) {
-            this.viewport.scrollTop = 0;
-            this.viewport.scrollLeft = 0;
-        }
-        const totalHeight = this.content.scrollHeight || this.content.offsetHeight;
+        const totalHeight = Math.max(
+            document.documentElement.scrollHeight,
+            document.body.scrollHeight,
+        );
         this.maxScroll = Math.max(0, totalHeight - window.innerHeight);
-        const h = `${Math.ceil(totalHeight)}px`;
-        if (document.body.style.height !== h) {
-            document.body.style.height = h;
-        }
         if (clamp) this.clampTarget();
     }
 
     clampTarget() {
         if (isMobileView()) return;
+        const previousCurrentY = this.currentY;
+        const previousTargetY = this.targetY;
         this.targetY = Math.max(0, Math.min(this.targetY, this.maxScroll));
         this.currentY = Math.max(0, Math.min(this.currentY, this.maxScroll));
-        this.requestTick();
+        if (
+            this.currentY !== previousCurrentY ||
+            this.targetY !== previousTargetY ||
+            Math.abs(this.targetY - this.currentY) >= 0.08
+        ) {
+            this.requestTick();
+        }
+    }
+
+    syncPosition(y) {
+        if (this.rafId !== null || Math.abs(y - this.currentY) < 1) return;
+        this.currentY = y;
+        this.targetY = y;
+        this.updateNavbar(y);
+    }
+
+    stop() {
+        if (this.rafId !== null) {
+            cancelAnimationFrame(this.rafId);
+            this.rafId = null;
+        }
+        this.currentY = window.scrollY;
+        this.targetY = this.currentY;
     }
 
     onWheel(e) {
@@ -264,7 +217,7 @@ class SmoothScroller {
         this.targetY = Math.max(0, Math.min(target, this.maxScroll));
         if (immediate) {
             this.currentY = this.targetY;
-            this.applyTransform(this.currentY);
+            this.applyScroll(this.currentY);
             this.updateNavbar(this.currentY);
         } else {
             this.requestTick();
@@ -284,10 +237,9 @@ class SmoothScroller {
             return;
         }
         this.updateBounds();
-        const offsetTop = getElementContentOffset(element, this.content);
         const navbarHeight = this.navbar ? this.navbar.offsetHeight : 0;
         const targetPos = Math.max(0, Math.min(
-            Math.round(offsetTop - navbarHeight),
+            Math.round(element.getBoundingClientRect().top + window.scrollY - navbarHeight),
             this.maxScroll
         ));
         this.scrollTo(targetPos);
@@ -326,12 +278,8 @@ class SmoothScroller {
     }
 
     requestTick() {
-        if (!this.rafId) {
+        if (this.rafId === null) {
             this.lastTime = performance.now();
-            if (!this.isScrolling && this.content) {
-                this.content.classList.add("is-scrolling");
-                this.isScrolling = true;
-            }
             this.rafId = requestAnimationFrame((now) => this.update(now));
         }
     }
@@ -351,32 +299,18 @@ class SmoothScroller {
             this.currentY += diff * factor;
         }
 
-        this.applyTransform(this.currentY);
+        this.applyScroll(this.currentY);
         this.updateNavbar(this.currentY);
 
         this.scrollListeners.forEach((fn) => fn(this.currentY));
 
         if (this.currentY !== this.targetY) {
             this.requestTick();
-        } else {
-            if (this.content) {
-                this.content.classList.remove("is-scrolling");
-            }
-            this.isScrolling = false;
         }
     }
 
-    applyTransform(y) {
-        if (this.viewport && (this.viewport.scrollTop !== 0 || this.viewport.scrollLeft !== 0)) {
-            this.viewport.scrollTop = 0;
-            this.viewport.scrollLeft = 0;
-        }
-        if (window.scrollY !== 0 || window.scrollX !== 0) {
-            window.scrollTo(0, 0);
-        }
-        if (this.content) {
-            this.content.style.transform = `translate3d(0, -${y}px, 0)`;
-        }
+    applyScroll(y) {
+        window.scrollTo(0, y);
     }
 
     updateNavbar(y) {
@@ -384,18 +318,13 @@ class SmoothScroller {
     }
 }
 
-// Inisialisasi Native Mobile Scrolling vs Desktop Scroller
+// Native scroll on mobile; eased momentum scroll on desktop
 let scroller = null;
 
 function syncScrollMode() {
-    if (isNativeScrollMode()) {
-        // Mobile / Momentum scroll dimatikan: 100% Native Scrolling
-        document.body.style.height = "auto";
-        if (content) {
-            content.style.transform = "none";
-        }
+    if (!usesMomentumScroll()) {
+        if (scroller) scroller.stop();
     } else {
-        // Desktop (> 768px): Smooth virtual scroller
         if (!scroller && content) {
             scroller = new SmoothScroller();
         } else if (scroller) {
@@ -414,7 +343,7 @@ mobileQuery.addEventListener("change", () => {
 
 // Mobile hash on-load handling
 const checkMobileHashOnLoad = () => {
-    if (!isNativeScrollMode()) return;
+    if (usesMomentumScroll()) return;
     const hash = window.location.hash;
     if (!hash || hash === "#") return;
     const targetEl = document.querySelector(hash);
@@ -429,14 +358,14 @@ const checkMobileHashOnLoad = () => {
     }
 };
 
-if (isNativeScrollMode()) {
+if (!usesMomentumScroll()) {
     checkMobileHashOnLoad();
 }
 window.addEventListener("load", checkMobileHashOnLoad, { passive: true });
 window.addEventListener("hashchange", checkMobileHashOnLoad, { passive: true });
 
-function setBodyHeight() {
-    if (scroller && !isNativeScrollMode()) scroller.updateBounds();
+function updateScrollBounds() {
+    if (scroller && usesMomentumScroll()) scroller.updateBounds();
 }
 
 // mobile navbar menu toggle
@@ -983,7 +912,7 @@ function initGalleryFanCarousel() {
             }
         });
 
-        setBodyHeight();
+        updateScrollBounds();
     }
 
     function nextSlide() {
@@ -1064,9 +993,9 @@ function initFaqAccordion() {
             questionBtn.setAttribute("aria-expanded", "true");
         }
 
-        setBodyHeight();
-        setTimeout(setBodyHeight, 100);
-        setTimeout(setBodyHeight, 260);
+        updateScrollBounds();
+        setTimeout(updateScrollBounds, 100);
+        setTimeout(updateScrollBounds, 260);
     });
 }
 
@@ -1080,6 +1009,11 @@ if (document.readyState === "loading") {
 const FAQ_EMAIL_CONFIG = {
     targetEmail: "projectmieayam@gmail.com"
 };
+
+function openContactEmail(subject, body) {
+    const targetEmail = (FAQ_EMAIL_CONFIG.targetEmail || "projectmieayam@gmail.com").trim();
+    window.location.href = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 function initFaqContactForm() {
     const form = $("#faqContactForm");
@@ -1114,7 +1048,7 @@ function initFaqContactForm() {
         statusEl.className = `faq-form-status is-${type}`;
         statusEl.textContent = message;
         statusEl.style.display = "block";
-        if (typeof setBodyHeight === "function") setBodyHeight();
+        if (typeof updateScrollBounds === "function") updateScrollBounds();
     }
 
     form.addEventListener("submit", (e) => {
@@ -1154,12 +1088,9 @@ function initFaqContactForm() {
             return;
         }
 
-        const targetEmail = (FAQ_EMAIL_CONFIG.targetEmail || "projectmieayam@gmail.com").trim();
         const subject = `Pesan Baru dari ${senderName} (Website FIRMAN TEFA Canning)`;
         const body = `Nama: ${senderName}\nEmail: ${email}\n\nPesan:\n${message}`;
-        const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-        window.location.href = mailtoUrl;
+        openContactEmail(subject, body);
 
         showStatus("success", "Membuka aplikasi email Anda untuk mengirim pesan...");
         form.reset();
@@ -1179,6 +1110,69 @@ if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initFaqContactForm);
 } else {
     initFaqContactForm();
+}
+
+function initContactServiceForm() {
+    const form = $("#contactServiceForm");
+    if (!form) return;
+
+    const statusEl = $("#contactServiceFormStatus");
+
+    function showStatus(type, message) {
+        if (!statusEl) return;
+        statusEl.className = `faq-form-status is-${type}`;
+        statusEl.textContent = message;
+        statusEl.style.display = "block";
+        if (typeof updateScrollBounds === "function") updateScrollBounds();
+    }
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const values = new FormData(form);
+        const name = String(values.get("name") || "").trim();
+        const institution = String(values.get("institution") || "").trim();
+        const email = String(values.get("email") || "").trim();
+        const phone = String(values.get("phone") || "").trim();
+        const service = String(values.get("service") || "").trim();
+        const period = String(values.get("period") || "").trim();
+        const participants = String(values.get("participants") || "").trim();
+        const message = String(values.get("message") || "").trim();
+
+        if (!name || !institution || !email || !service || !message) {
+            let missingField = null;
+            if (!name) missingField = form.elements.namedItem("name");
+            else if (!institution) missingField = form.elements.namedItem("institution");
+            else if (!email) missingField = form.elements.namedItem("email");
+            else if (!service) missingField = form.elements.namedItem("service");
+            else missingField = form.elements.namedItem("message");
+            showStatus("error", "Lengkapi semua kolom wajib sebelum mengirim permohonan.");
+            if (missingField) missingField.focus();
+            return;
+        }
+
+        const subject = `Permohonan ${service} dari ${name} (Website FIRMAN TEFA Canning)`;
+        const body = [
+            `Nama: ${name}`,
+            `Sekolah / instansi: ${institution}`,
+            `Email: ${email}`,
+            `Nomor WhatsApp: ${phone || "-"}`,
+            `Keperluan: ${service}`,
+            `Rencana tanggal / periode: ${period || "-"}`,
+            `Jumlah peserta: ${participants || "-"}`,
+            "",
+            `Detail kebutuhan:\n${message}`,
+        ].join("\n");
+
+        openContactEmail(subject, body);
+        showStatus("success", "Draf permohonan dibuka di aplikasi email. Periksa dan kirim email untuk menyelesaikan pengajuan.");
+    });
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initContactServiceForm);
+} else {
+    initContactServiceForm();
 }
 
 // ==========================================================================
@@ -1319,8 +1313,8 @@ function initHomeArticles() {
         });
     }
 
-    if (typeof setBodyHeight === "function") {
-        setBodyHeight();
+    if (typeof updateScrollBounds === "function") {
+        updateScrollBounds();
     }
 }
 

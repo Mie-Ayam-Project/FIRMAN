@@ -1,0 +1,274 @@
+.about-page > .page-hero {
+  min-height: clamp(560px, 76svh, 760px);
+  padding: 120px 24px 64px;
+}
+
+.about-page > .page-hero::before {
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.about-page .page-hero-content {
+  width: min(100%, 780px);
+}
+
+.about-page .page-hero-content h1 {
+  font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.about-page .page-hero-content p {
+  max-width: 620px;
+  margin-top: 16px;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+}
+
+.about-page .about-intro {
+  padding: clamp(52px, 6vw, 80px) 7.5% 68px;
+  background: #fff;
+}
+
+.about-page .about-intro-title {
+  font-size: clamp(1.8rem, 3vw, 2.25rem);
+  letter-spacing: -0.025em;
+}
+
+.about-page .about-intro-title span,
+.about-page .about-history-title span,
+.about-page .about-organization-title span {
+  padding: 0;
+  background: none;
+  color: #d33131;
+}
+
+.about-page .about-intro-description {
+  margin-block: 16px 22px;
+  font-size: clamp(0.94rem, 1.1vw, 1rem);
+  line-height: 1.7;
+}
+
+.about-page .about-intro-features {
+  min-height: 60px;
+  border-color: #e8e8e8;
+  background: #fff;
+  box-shadow: none;
+}
+
+.about-page .about-intro-feature {
+  font-size: 0.8rem;
+}
+
+.about-page .about-intro-image {
+  border-radius: 16px;
+}
+
+.about-page .about-history {
+  scroll-margin-top: 88px;
+  padding: 72px clamp(20px, 7vw, 100px) 80px;
+  background: #fafafa;
+  background-image: none;
+}
+
+.about-page .about-history-rings,
+.about-page .about-organization-rings {
+  display: none;
+}
+
+.about-page .about-history-heading {
+  margin-bottom: 40px;
+}
+
+.about-page .about-history-list {
+  gap: clamp(24px, 3vw, 40px);
+}
+
+.about-page .about-history-list::before {
+  width: 1px;
+  background: rgba(211, 49, 49, 0.35);
+}
+
+.about-page .about-history-card {
+  padding: 26px;
+  border-color: #e8e8e8;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(34, 34, 34, 0.04);
+}
+
+.about-page .about-history-card-title {
+  color: #242424;
+  font-size: 1.1rem;
+}
+
+.about-page .about-history-card p {
+  color: #606060;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.about-page .about-history-marker {
+  box-shadow: 0 0 0 4px rgba(211, 49, 49, 0.08);
+}
+
+.about-page .about-organization {
+  scroll-margin-top: 88px;
+  padding: 72px clamp(20px, 7vw, 100px) 80px;
+  background: #fff;
+}
+
+.about-page .about-org-overview {
+  gap: 20px;
+  margin-bottom: clamp(56px, 7vw, 80px);
+}
+
+.about-page .about-org-overview-card {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border-color: #e8e8e8;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.about-page .about-org-overview-card h2 {
+  margin-bottom: 14px;
+  color: #d33131;
+  font-size: 1.2rem;
+  text-align: left;
+}
+
+.about-page .about-org-overview-card p,
+.about-page .about-org-overview-card ol {
+  color: #555;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.about-page .about-org-overview-card ol {
+  padding-left: 1.2rem;
+}
+
+.about-page .about-org-overview-card li + li {
+  margin-top: 6px;
+}
+
+.about-page .about-org-mission {
+  background: #fff;
+}
+
+.about-page .about-organization-heading {
+  margin-bottom: 32px;
+}
+
+.about-page .about-organization-layout {
+  grid-template-columns: minmax(160px, 0.55fr) minmax(0, 1.45fr);
+  width: min(100%, 1100px);
+}
+
+.about-page .about-person-profile {
+  width: min(100%, 190px);
+}
+
+.about-page .about-person-photo-frame {
+  aspect-ratio: 1;
+  border: 1px solid #e8e8e8;
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.about-page .about-organization-node {
+  min-height: 66px;
+  padding: 12px;
+  border-color: #e8e8e8;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.about-page .about-organization-node-role {
+  font-size: 0.82rem;
+}
+
+.about-page .about-organization-node-name {
+  font-size: 0.78rem;
+}
+
+.about-page .about-organization-node:hover {
+  background: #fffafa;
+}
+
+.about-page .about-organization-node.is-selected {
+  border-color: rgba(211, 49, 49, 0.55);
+  background: #fff8f8;
+}
+
+@media (max-width: 700px) {
+  .about-page .page-hero-content h1 {
+    font-size: clamp(2rem, 8vw, 2.5rem);
+  }
+
+  .about-page .about-intro {
+    padding: 40px 20px 48px;
+  }
+
+  .about-page .about-intro-features {
+    gap: 8px;
+    padding: 12px 8px;
+  }
+
+  .about-page .about-intro-feature {
+    font-size: 0.72rem;
+  }
+
+  .about-page .about-history {
+    padding: 48px 16px 56px;
+  }
+
+  .about-page .about-history-list {
+    gap: 16px;
+  }
+
+  .about-page .about-history-card,
+  .about-page .about-history-item[data-side="left"] .about-history-card,
+  .about-page .about-history-item[data-side="right"] .about-history-card {
+    padding: 18px;
+  }
+
+  .about-page .about-history-card-title {
+    font-size: 1rem;
+  }
+
+  .about-page .about-history-card p {
+    font-size: 0.88rem;
+  }
+
+  .about-page .about-organization {
+    padding: 48px 20px 60px;
+  }
+
+  .about-page .about-organization-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-page .about-org-overview {
+    margin-bottom: 48px;
+  }
+
+  .about-page .about-org-overview-card {
+    padding: 24px;
+  }
+
+  .about-page .about-person-profile {
+    width: min(48vw, 170px);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-page > .page-hero {
+    min-height: clamp(420px, 66svh, 560px) !important;
+    height: auto !important;
+    padding: 104px 20px 52px !important;
+  }
+}
