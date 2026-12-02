@@ -47,7 +47,7 @@ const alat = [
   {
     id: "3",
     judul: "Exhaust Box (Mesin Exhausting Uap Panas)",
-    gambar: "../assets/images/alat/Praktik-Pengalengan.jpg",
+    gambar: "../assets/images/alat/mesin-exhausting-uap-panas-yang-berfungsi-menaikkan-suhu-isi-kaleng.webp",
     alt: "Exhaust box pemanas uap untuk mengeluarkan udara dari kaleng",
     deskripsi: [
       "Berfungsi menaikkan suhu isi kaleng dan mendesak udara serta oksigen keluar sebelum proses penutupan kaleng (seaming) dilakukan.",
@@ -66,7 +66,7 @@ const alat = [
   {
     id: "4",
     judul: "Mesin Penutup Kaleng (Automatic Can Seamer)",
-    gambar: "../assets/images/alat/alat-hero.webp",
+    gambar: "../assets/images/alat/penutup-kaleng.webp",
     alt: "Mesin penutup kaleng otomatis double seaming",
     deskripsi: [
       "Mesin presisi tinggi yang melakukan pelipatan ganda (double seaming) antara flange badan kaleng dan tutup kaleng secara hermetis kedap udara.",
@@ -85,7 +85,7 @@ const alat = [
   {
     id: "5",
     judul: "Retort Autoclave Sterilizer (Sterilisasi Tekanan)",
-    gambar: "../assets/images/alat/Praktik-Pengalengan.jpg",
+    gambar: "../assets/images/alat/retort.webp",
     alt: "Mesin retort autoclave sterilisasi uap bertekanan tinggi",
     deskripsi: [
       "Unit sterilisasi termal komersial bertekanan tinggi untuk menginaktivasi seluruh mikroorganisme patogen dan spora tahan panas (Clostridium botulinum).",

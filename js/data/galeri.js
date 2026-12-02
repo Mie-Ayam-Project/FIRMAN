@@ -37,6 +37,14 @@ const galeri = [
       "Proses hot-filling saus tomat alami pada suhu terkontrol guna menghasilkan ruang hampa (headspace) optimal sebelum kaleng ditutup rapat pada mesin seamer.",
     tanggal: "Februari 2026",
   },
+  {
+    id: "5",
+    gambar: "../../assets/images/galleri/Pengisian Kaleng.jpg",
+    alt: "Proses pengisian kaleng",
+    judul: "Proses Pengisian Kaleng",
+    deskripsi:
+      "Dokumentasi proses pengisian kaleng dalam rangkaian produksi ikan kaleng TEFA Fish Canning POLIJE.",
+  },
 ];
 
 // Pasang ke window agar dapat diakses secara global di semua halaman
