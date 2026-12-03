@@ -32,11 +32,15 @@ window.addEventListener("scroll", () => {
     }
 }, { passive: true });
 
+let isNavbarScrolled = null;
+
 function updateGlobalNavbar(y) {
     if (!navbar) return;
-    if (y > 35) {
+    if (y > 35 && isNavbarScrolled !== true) {
+        isNavbarScrolled = true;
         navbar.classList.add("nav-blur", "scrolled");
-    } else if (y < 15) {
+    } else if (y < 15 && isNavbarScrolled !== false) {
+        isNavbarScrolled = false;
         navbar.classList.remove("nav-blur", "scrolled");
     }
 }
@@ -47,12 +51,16 @@ class SmoothScroller {
         this.navbar = $("#navbar");
         this.currentY = window.scrollY;
         this.targetY = this.currentY;
+        this.lastAppliedY = this.currentY;
         this.maxScroll = 0;
         this.decay = 8.5;
-        this.lastTime = performance.now();
+        this.lastTime = null;
         this.rafId = null;
+        this.boundsRafId = null;
+        this.ignoreSyncUntil = 0;
         this.scrollListeners = new Set();
         this.resizeObserver = null;
+        this.tick = (now) => this.update(now);
 
         if (!this.content) return;
         this.init();
@@ -62,14 +70,14 @@ class SmoothScroller {
         this.updateBounds(false);
         this.currentY = Math.min(this.currentY, this.maxScroll);
         this.targetY = this.currentY;
-        this.applyScroll(this.currentY);
+        this.applyScroll(this.currentY, true);
         this.updateNavbar(this.currentY);
 
-        window.addEventListener("resize", () => this.updateBounds(true), { passive: true });
+        window.addEventListener("resize", () => this.scheduleBoundsUpdate(true), { passive: true });
 
         if (window.ResizeObserver && this.content) {
             this.resizeObserver = new ResizeObserver(() => {
-                this.updateBounds(true);
+                this.scheduleBoundsUpdate(true);
             });
             this.resizeObserver.observe(this.content);
         }
@@ -90,12 +98,20 @@ class SmoothScroller {
         this.checkInitialHash();
     }
 
+    scheduleBoundsUpdate(clamp = true) {
+        if (this.boundsRafId !== null) return;
+        this.boundsRafId = requestAnimationFrame(() => {
+            this.boundsRafId = null;
+            this.updateBounds(clamp);
+        });
+    }
+
     checkInitialHash() {
         const hash = window.location.hash;
         if (!hash || hash === "#") return;
 
         const run = () => {
-            if (isMobileView()) return;
+            if (!usesMomentumScroll()) return;
             this.updateBounds(false);
 
             const targetEl = document.querySelector(hash);
@@ -109,20 +125,18 @@ class SmoothScroller {
 
             this.currentY = targetPos;
             this.targetY = targetPos;
-            this.applyScroll(targetPos);
+            this.applyScroll(targetPos, true);
             this.updateNavbar(targetPos);
         };
 
         run();
         requestAnimationFrame(run);
-        setTimeout(run, 50);
         setTimeout(run, 150);
-        setTimeout(run, 300);
-        setTimeout(run, 600);
+        setTimeout(run, 400);
     }
 
     updateBounds(clamp = true) {
-        if (!this.content || isMobileView()) return;
+        if (!this.content || !usesMomentumScroll()) return;
         const totalHeight = Math.max(
             document.documentElement.scrollHeight,
             document.body.scrollHeight,
@@ -132,7 +146,7 @@ class SmoothScroller {
     }
 
     clampTarget() {
-        if (isMobileView()) return;
+        if (!usesMomentumScroll()) return;
         const previousCurrentY = this.currentY;
         const previousTargetY = this.targetY;
         this.targetY = Math.max(0, Math.min(this.targetY, this.maxScroll));
@@ -140,17 +154,20 @@ class SmoothScroller {
         if (
             this.currentY !== previousCurrentY ||
             this.targetY !== previousTargetY ||
-            Math.abs(this.targetY - this.currentY) >= 0.08
+            Math.abs(this.targetY - this.currentY) >= 0.2
         ) {
             this.requestTick();
         }
     }
 
     syncPosition(y) {
-        if (this.rafId !== null || Math.abs(y - this.currentY) < 1) return;
+        if (this.rafId !== null || performance.now() < this.ignoreSyncUntil) return;
+        if (Math.abs(y - this.lastAppliedY) < 1) return;
         this.currentY = y;
         this.targetY = y;
+        this.lastAppliedY = y;
         this.updateNavbar(y);
+        this.scrollListeners.forEach((fn) => fn(y));
     }
 
     stop() {
@@ -158,12 +175,18 @@ class SmoothScroller {
             cancelAnimationFrame(this.rafId);
             this.rafId = null;
         }
+        this.lastTime = null;
         this.currentY = window.scrollY;
         this.targetY = this.currentY;
+        this.lastAppliedY = this.currentY;
     }
 
     onWheel(e) {
-        if (isMobileView()) return;
+        if (!usesMomentumScroll() || e.ctrlKey) return;
+        if (e.target && e.target.closest(".galeri-modal.is-open, .mobile-nav-menu.is-open, dialog[open]")) {
+            return;
+        }
+
         e.preventDefault();
 
         let delta = e.deltaY;
@@ -175,7 +198,7 @@ class SmoothScroller {
     }
 
     onKeyDown(e) {
-        if (isMobileView()) return;
+        if (!usesMomentumScroll()) return;
         const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
         if (["input", "textarea", "select"].includes(activeTag)) return;
 
@@ -210,14 +233,14 @@ class SmoothScroller {
     }
 
     scrollTo(target, immediate = false) {
-        if (isMobileView()) {
+        if (!usesMomentumScroll()) {
             window.scrollTo({ top: target, behavior: immediate ? "auto" : "smooth" });
             return;
         }
         this.targetY = Math.max(0, Math.min(target, this.maxScroll));
         if (immediate) {
             this.currentY = this.targetY;
-            this.applyScroll(this.currentY);
+            this.applyScroll(this.currentY, true);
             this.updateNavbar(this.currentY);
         } else {
             this.requestTick();
@@ -226,7 +249,7 @@ class SmoothScroller {
 
     scrollToElement(element) {
         if (!element) return;
-        if (isMobileView()) {
+        if (!usesMomentumScroll()) {
             const navbarEl = $("#navbar");
             const navH = navbarEl ? navbarEl.offsetHeight : 0;
             const topPos = element.getBoundingClientRect().top + window.scrollY - navH;
@@ -255,7 +278,7 @@ class SmoothScroller {
             const targetEl = document.querySelector(hash);
             if (targetEl) {
                 e.preventDefault();
-                if (isMobileView()) {
+                if (!usesMomentumScroll()) {
                     const navbarEl = $("#navbar");
                     const navH = navbarEl ? navbarEl.offsetHeight : 0;
                     const topPos = targetEl.getBoundingClientRect().top + window.scrollY - navH;
@@ -279,38 +302,47 @@ class SmoothScroller {
 
     requestTick() {
         if (this.rafId === null) {
-            this.lastTime = performance.now();
-            this.rafId = requestAnimationFrame((now) => this.update(now));
+            this.rafId = requestAnimationFrame(this.tick);
         }
     }
 
     update(now = performance.now()) {
         this.rafId = null;
 
-        const dt = Math.min((now - this.lastTime) / 1000, 0.1);
+        const rawDt = this.lastTime === null ? 1 / 60 : (now - this.lastTime) / 1000;
+        const dt = Math.max(0.001, Math.min(rawDt, 0.05));
         this.lastTime = now;
 
         const diff = this.targetY - this.currentY;
 
-        if (Math.abs(diff) < 0.08) {
+        if (Math.abs(diff) < 0.2) {
             this.currentY = this.targetY;
         } else {
             const factor = 1 - Math.exp(-this.decay * dt);
             this.currentY += diff * factor;
         }
 
-        this.applyScroll(this.currentY);
-        this.updateNavbar(this.currentY);
-
-        this.scrollListeners.forEach((fn) => fn(this.currentY));
+        const moved = this.applyScroll(this.currentY);
+        if (moved) {
+            this.updateNavbar(this.currentY);
+            this.scrollListeners.forEach((fn) => fn(this.currentY));
+        }
 
         if (this.currentY !== this.targetY) {
-            this.requestTick();
+            this.rafId = requestAnimationFrame(this.tick);
+        } else {
+            this.lastTime = null;
         }
     }
 
-    applyScroll(y) {
-        window.scrollTo(0, y);
+    applyScroll(y, force = false) {
+        const dpr = window.devicePixelRatio || 1;
+        const nextY = Math.round(y * dpr) / dpr;
+        if (!force && Math.abs(nextY - this.lastAppliedY) < (0.5 / dpr)) return false;
+        this.lastAppliedY = nextY;
+        this.ignoreSyncUntil = performance.now() + 80;
+        window.scrollTo(0, nextY);
+        return true;
     }
 
     updateNavbar(y) {
@@ -704,7 +736,9 @@ function setupSliderButton(btn) {
     }
     window.addEventListener(
         "scroll",
-        () => checkSliderReset(window.scrollY),
+        () => {
+            if (!usesMomentumScroll()) checkSliderReset(window.scrollY);
+        },
         { passive: true }
     );
 }
@@ -747,6 +781,7 @@ function initGalleryFanCarousel() {
                     img.src = resolveGalleryImg(item.gambar);
                     img.alt = item.alt || item.judul || "Dokumentasi Galeri TEFA";
                     img.loading = "lazy";
+                    img.decoding = "async";
                     img.onerror = () => {
                         img.src = "assets/images/galleri/Praktik-Pengalengan.jpg";
                     };
@@ -1246,6 +1281,7 @@ function initHomeArticles() {
             thumb.alt = item.alt || item.judul;
             thumb.className = "recent-thumb";
             thumb.loading = "lazy";
+            thumb.decoding = "async";
             thumb.onerror = () => { thumb.src = "assets/images/berita/Praktik-Pengalengan.jpg"; };
             thumbWrap.appendChild(thumb);
 
@@ -1291,6 +1327,7 @@ function initHomeArticles() {
             img.src = resolveImg(item.gambar);
             img.alt = item.alt || item.judul;
             img.loading = "lazy";
+            img.decoding = "async";
             img.onerror = () => { img.src = "assets/images/berita/Praktik-Pengalengan.jpg"; };
             thumbWrap.appendChild(img);
 
@@ -1416,3 +1453,25 @@ document.addEventListener("click", (e) => {
         window.location.href = actionLink.href;
     }
 });
+
+// pause animasi dekoratif hero & marquee saat keluar dari viewport
+(function initOffscreenAnimationPause() {
+    if (!("IntersectionObserver" in window)) return;
+
+    const heroSection = $("#hero-section");
+    const marqueeEl = $(".running-separator");
+    if (!heroSection && !marqueeEl) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.target === heroSection) {
+                heroSection.classList.toggle("hero-animations-paused", !entry.isIntersecting);
+            } else if (entry.target === marqueeEl) {
+                marqueeEl.classList.toggle("is-offscreen", !entry.isIntersecting);
+            }
+        });
+    }, { rootMargin: "120px 0px 120px 0px" });
+
+    if (heroSection) observer.observe(heroSection);
+    if (marqueeEl) observer.observe(marqueeEl);
+})();
