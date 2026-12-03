@@ -265,36 +265,57 @@
 }
 
 .about-page .about-organization-layout {
-  grid-template-columns: minmax(160px, 0.55fr) minmax(0, 1.45fr);
-  width: min(100%, 1100px);
+  grid-template-columns: minmax(230px, 0.68fr) minmax(0, 1.32fr);
+  gap: clamp(28px, 4vw, 52px);
+  width: min(100%, 1120px);
+  align-items: center;
 }
 
 .about-page .about-person-profile {
-  width: min(100%, 190px);
+  width: min(100%, 260px);
 }
 
 .about-page .about-person-photo-frame {
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 4;
   border: 1px solid #e8e8e8;
   border-radius: 16px;
-  box-shadow: none;
+  box-shadow: 0 8px 24px rgba(34, 34, 34, 0.08);
+}
+
+.about-page .about-person-caption {
+  gap: 4px;
+  padding: 40px 14px 14px;
+}
+
+.about-page .about-person-name {
+  font-size: 0.9rem;
+}
+
+.about-page .about-person-role {
+  font-size: 0.78rem;
+}
+
+.about-page .about-organization-level {
+  gap: 14px;
 }
 
 .about-page .about-organization-node {
-  min-height: 66px;
-  padding: 12px;
+  min-height: 112px;
+  gap: 6px;
+  padding: 20px 18px;
   border-color: #e8e8e8;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #fff;
   box-shadow: none;
 }
 
 .about-page .about-organization-node-role {
-  font-size: 0.82rem;
+  font-size: 0.92rem;
 }
 
 .about-page .about-organization-node-name {
-  font-size: 0.78rem;
+  font-size: 0.85rem;
+  color: #3a3a3a;
 }
 
 .about-page .about-organization-node:hover {
@@ -309,6 +330,22 @@
 /* ==============================
    RESPONSIVE
 ================================ */
+
+@media (max-width: 900px) {
+  .about-page .about-organization-layout {
+    grid-template-columns: minmax(200px, 0.72fr) minmax(0, 1.28fr);
+    gap: 28px;
+  }
+
+  .about-page .about-person-profile {
+    width: min(100%, 230px);
+  }
+
+  .about-page .about-organization-node {
+    min-height: 96px;
+    padding: 16px 14px;
+  }
+}
 
 @media (max-width: 768px) {
   .about-page > .page-hero {
@@ -407,6 +444,7 @@
 
   .about-page .about-organization-layout {
     grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
 
   .about-page .about-org-overview {
@@ -418,6 +456,32 @@
   }
 
   .about-page .about-person-profile {
-    width: min(48vw, 170px);
+    width: min(72vw, 270px);
+  }
+
+  .about-page .about-person-photo-frame {
+    aspect-ratio: 3 / 4;
+  }
+
+  .about-page .about-organization-chart {
+    display: grid;
+    gap: 12px;
+  }
+
+  .about-page .about-organization-level {
+    gap: 12px;
+  }
+
+  .about-page .about-organization-node {
+    min-height: 92px;
+    padding: 18px 16px;
+  }
+
+  .about-page .about-organization-node-role {
+    font-size: 0.92rem;
+  }
+
+  .about-page .about-organization-node-name {
+    font-size: 0.84rem;
   }
 }

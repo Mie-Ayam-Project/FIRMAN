@@ -533,6 +533,7 @@ button,
 }
 
 @media (min-width: 640px) {
+
   .main-navbar,
   #navbar.navbar,
   .main-navbar.navbar {
@@ -545,6 +546,7 @@ button,
 }
 
 @media (min-width: 1024px) {
+
   .main-navbar,
   #navbar.navbar,
   .main-navbar.navbar {
@@ -570,6 +572,7 @@ button,
 }
 
 @media (min-width: 1280px) {
+
   .main-navbar,
   #navbar.navbar,
   .main-navbar.navbar {
@@ -3240,15 +3243,17 @@ button,
     grid-column: 2;
     width: 100%;
     justify-self: stretch;
-    padding: 12px;
+    padding: 16px;
+    border-radius: 12px;
   }
 
   .about-history-card-title {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
   }
 
   .about-history-card p {
-    font-size: 0.74rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
   }
 
   .about-history-marker {
@@ -3556,9 +3561,25 @@ button,
   text-align: center;
 }
 
+@media (max-width: 900px) {
+  .about-organization-layout {
+    grid-template-columns: minmax(210px, 0.75fr) minmax(0, 1.25fr);
+    gap: 28px;
+  }
+
+  .about-person-profile {
+    width: min(100%, 250px);
+  }
+
+  .about-organization-node {
+    min-height: 76px;
+    padding: 14px 12px;
+  }
+}
+
 @media (max-width: 700px) {
   .about-organization {
-    padding: 32px 20px 56px;
+    padding: 36px 20px 56px;
   }
 
   .about-organization-rings {
@@ -3568,34 +3589,55 @@ button,
 
   .about-org-overview {
     grid-template-columns: 1fr;
-    gap: 12px;
-    margin-bottom: 48px;
+    gap: 14px;
+    margin-bottom: 44px;
   }
 
   .about-org-overview-card {
-    padding: 40px;
+    padding: 24px 20px;
+    border-radius: 14px;
   }
 
   .about-organization-heading {
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
 
   .about-organization-layout {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 28px;
   }
 
   .about-person-profile {
-    width: min(52vw, 190px);
+    width: min(74vw, 270px);
+  }
+
+  .about-person-photo-frame {
+    aspect-ratio: 0.65;
+    border-radius: 16px;
+  }
+
+  .about-person-caption {
+    gap: 4px;
+    padding: 38px 14px 14px;
+  }
+
+  .about-person-name {
+    font-size: 0.9rem;
+  }
+
+  .about-person-role {
+    font-size: 0.78rem;
   }
 
   .about-organization-chart {
+    display: grid;
+    gap: 12px;
     width: 100%;
   }
 
   .about-organization-level {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 12px;
     padding-bottom: 0;
   }
 
@@ -3606,7 +3648,26 @@ button,
   }
 
   .about-organization-node {
-    min-height: 54px;
+    min-height: 84px;
+    gap: 6px;
+    padding: 16px 18px;
+    border-width: 1.5px;
+    border-radius: 12px;
+  }
+
+  .about-organization-node.is-selected {
+    box-shadow: 0 6px 16px rgba(211, 49, 49, 0.14);
+  }
+
+  .about-organization-node-role {
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+
+  .about-organization-node-name {
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: #3a3a3a;
   }
 }
 
@@ -5432,6 +5493,7 @@ button,
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
+  border-radius: 8px;
   object-fit: cover;
   object-position: center;
 }
@@ -5525,6 +5587,17 @@ button,
   text-align: center;
 }
 
+@media (max-width: 900px) {
+  .production-timeline {
+    padding: 60px 28px 44px;
+  }
+
+  .production-step {
+    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
 @media (max-width: 768px) {
   .production-timeline {
     margin-top: -34px;
@@ -5534,13 +5607,13 @@ button,
 
 @media (max-width: 700px) {
   .production-timeline {
-    padding: 56px 16px 32px;
+    padding: 44px 16px 40px;
   }
 
   .production-rings {
     top: calc(50% + 12px);
-    width: 62vw;
-    opacity: 0.55;
+    width: 68vw;
+    opacity: 0.45;
     background: repeating-radial-gradient(circle,
         transparent 0,
         transparent 25px,
@@ -5551,47 +5624,104 @@ button,
   }
 
   .production-list {
-    gap: 38px;
+    gap: 32px;
   }
 
   .production-list::before {
-    left: 50%;
+    top: 10px;
+    bottom: 16px;
+    left: 8px;
+    transform: none;
   }
 
   .production-step {
-    grid-template-columns: minmax(0, 1fr) 15px minmax(0, 1fr);
-    gap: 10px;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 12px 14px;
+    align-items: start;
+  }
+
+  .production-marker {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    justify-self: center;
+    margin-top: 5px;
+    width: 14px;
+    height: 14px;
   }
 
   .production-card-col,
   .production-step[data-side="left"] .production-card-col,
   .production-step[data-side="right"] .production-card-col {
-    grid-row: 1;
-    width: 100%;
-  }
-
-  .production-marker {
     grid-column: 2;
     grid-row: 1;
-    align-self: center;
-    justify-self: center;
+    justify-self: stretch;
+    width: 100%;
+    max-width: none;
+  }
+
+  .production-label {
+    margin-bottom: 10px;
+    font-size: 1rem;
+  }
+
+  .production-card {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .production-img {
+    aspect-ratio: 16 / 10;
+    border-radius: 8px;
+  }
+
+  .production-title {
+    padding: 12px 2px 0;
+    font-size: 0.95rem;
+  }
+
+  .production-summary {
+    padding: 6px 2px 4px;
+    font-size: 0.8125rem;
+    line-height: 1.55;
   }
 
   .production-detail,
   .production-step[data-side="left"] .production-detail,
   .production-step[data-side="right"] .production-detail {
-    grid-row: 1;
+    grid-column: 2;
+    grid-row: 2;
     justify-self: stretch;
     width: 100%;
-    padding-top: 34px;
+    max-width: none;
+    padding-top: 2px;
+    font-size: 0.84rem;
+    line-height: 1.65;
   }
 
-  .production-label {
-    font-size: 1.05rem;
+  .production-desc {
+    margin-bottom: 10px;
   }
 
-  .production-img {
-    aspect-ratio: 16 / 10;
+  .production-criteria {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(34, 34, 34, 0.08);
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .production-criteria-title {
+    font-size: 0.84rem;
+    margin-bottom: 6px;
+  }
+
+  .production-criteria ul {
+    display: grid;
+    gap: 4px;
+    padding-left: 18px;
+    font-size: 0.8125rem;
+    line-height: 1.5;
   }
 }
 
@@ -6399,13 +6529,20 @@ body:has(.app) {
   }
 }
 
-.galeri-container {
-  width: min(1200px, 100% - 48px);
+.galeri-container,
+.sheet .galeri-container {
+  width: 100%;
+  max-width: 1400px;
+  padding-inline: clamp(20px, 7.5vw, 100px);
   margin-inline: auto;
 }
 
-.sheet .galeri-container {
-  width: min(1288px, 100% - 48px);
+@media (max-width: 768px) {
+
+  .galeri-container,
+  .sheet .galeri-container {
+    padding-inline: 20px;
+  }
 }
 
 .gallery {
@@ -6742,7 +6879,16 @@ body:has(.app) {
 
 .berita-index-container {
   width: min(1200px, 100% - 48px);
+  width: 100%;
+  max-width: 1400px;
+  padding-inline: clamp(20px, 7.5vw, 100px);
   margin-inline: auto;
+}
+
+@media (max-width: 768px) {
+  .berita-index-container {
+    padding-inline: 20px;
+  }
 }
 
 .badge {
@@ -9150,6 +9296,7 @@ dialog .summary .total b {
 }
 
 @media (max-width: 768px) {
+
   .hero,
   .page-hero {
     min-height: auto !important;
