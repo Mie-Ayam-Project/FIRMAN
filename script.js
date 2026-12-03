@@ -622,6 +622,12 @@ function setupSliderButton(btn) {
             if (btn.type === "submit" || btn.classList.contains("form-submit-btn")) {
                 const form = btn.closest("form");
                 if (form) {
+                    // Validasi native gagal = event submit tidak jalan, jadi slider harus dikembalikan di sini
+                    if (!form.noValidate && typeof form.checkValidity === "function" && !form.checkValidity()) {
+                        reset();
+                        if (typeof form.reportValidity === "function") form.reportValidity();
+                        return;
+                    }
                     if (typeof form.requestSubmit === "function") {
                         form.requestSubmit();
                     } else {
@@ -1152,6 +1158,13 @@ function initContactServiceForm() {
     if (!form) return;
 
     const statusEl = $("#contactServiceFormStatus");
+    const submitBtn = form.querySelector("button[type='submit']");
+
+    function resetSliderBtn() {
+        if (submitBtn && typeof submitBtn.resetSlider === "function") {
+            submitBtn.resetSlider();
+        }
+    }
 
     function showStatus(type, message) {
         if (!statusEl) return;
@@ -1183,6 +1196,7 @@ function initContactServiceForm() {
             else missingField = form.elements.namedItem("message");
             showStatus("error", "Lengkapi semua kolom wajib sebelum mengirim permohonan.");
             if (missingField) missingField.focus();
+            resetSliderBtn();
             return;
         }
 
@@ -1201,6 +1215,7 @@ function initContactServiceForm() {
 
         openContactEmail(subject, body);
         showStatus("success", "Draf permohonan dibuka di aplikasi email. Periksa dan kirim email untuk menyelesaikan pengajuan.");
+        setTimeout(resetSliderBtn, 850);
     });
 }
 
