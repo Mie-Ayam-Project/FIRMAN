@@ -55,7 +55,6 @@
             { id: 1, name: "Sarden SIP Saus Tomat", price: 750000, img: DEFAULT_IMAGE, desc: "Sehat, lezat dan bergizi, pilihan terbaik olahan sarden TEFA POLIJE" },
             { id: 2, name: "Sarden SIP Asin",       price: 750000, img: DEFAULT_IMAGE, desc: "Olahan ikan sarden dengan cita rasa asin gurih." },
             { id: 3, name: "Sarden SIP Saus Cabai", price: 750000, img: DEFAULT_IMAGE, desc: "Ikan sarden bercita rasa pedas yang menggugah selera." },
-            { id: 4, name: "Sarden SIP Saus Tartar",price: 750000, img: DEFAULT_IMAGE, desc: "Saus tartar yang menghadirkan variasi rasa berbeda." },
         ];
     }
 
