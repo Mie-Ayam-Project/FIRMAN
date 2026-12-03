@@ -112,8 +112,7 @@
     link.appendChild(img);
 
     const body = createEl("div", "featured-body");
-
-    const badge = createEl("span", "badge", featuredItem.kategori || "Kegiatan");
+    const badge = createEl("span", "article-category", featuredItem.kategori || "Kegiatan");
     const title = createEl("h3", "", featuredItem.judul);
     const summary = createEl("p", "", featuredItem.ringkasan);
     const time = createEl("time", "", featuredItem.tanggal || "");
@@ -131,31 +130,32 @@
    */
   function createCardElement(item) {
     const cardLink = document.createElement("a");
-    cardLink.className = "card";
+    cardLink.className = "article-card";
     cardLink.href = `detail.html?id=${encodeURIComponent(item.id)}`;
-    cardLink.setAttribute("aria-label", `Baca berita: ${item.judul}`);
+    cardLink.setAttribute("aria-label", `Baca artikel: ${item.judul}`);
 
+    const thumbnail = createEl("div", "article-card-thumb");
     const img = document.createElement("img");
     img.src = item.gambar || DEFAULT_IMAGE;
     img.alt = item.alt || item.judul;
     img.loading = "lazy";
     img.onerror = () => {
-      img.remove();
       const placeholder = createEl("div", "berita-img-missing", "Gambar berita belum tersedia");
-      cardLink.prepend(placeholder);
+      thumbnail.replaceChildren(placeholder);
     };
-    cardLink.appendChild(img);
+    thumbnail.appendChild(img);
+    cardLink.appendChild(thumbnail);
 
-    const body = createEl("div", "card-body");
-    const title = createEl("h3", "", item.judul);
-    const desc = createEl("p", "", item.ringkasan);
-    const badge = createEl("span", "badge", item.kategori || "Berita");
-    const time = createEl("time", "", item.tanggal || "");
+    const body = createEl("div", "article-card-body");
+    const category = createEl("span", "article-category", item.kategori || "Kegiatan");
+    const title = createEl("h4", "article-card-title", item.judul);
+    const desc = createEl("p", "article-card-desc", item.ringkasan);
+    const time = createEl("time", "article-card-date", item.tanggal || "");
     if (item.datetime) {
       time.setAttribute("datetime", item.datetime);
     }
 
-    body.append(title, desc, badge, time);
+    body.append(category, title, desc, time);
     cardLink.appendChild(body);
 
     // Preload gambar detail artikel saat kartu di-hover

@@ -122,7 +122,7 @@
         };
 
         const info = createEl("div");
-        const cat = createEl("span", "", sideItem.kategori || "Berita");
+        const cat = createEl("span", "article-category", sideItem.kategori || "Berita");
         const title = createEl("h3", "", sideItem.judul);
         const time = createEl("time", "", sideItem.tanggal || "");
         if (sideItem.datetime) time.setAttribute("datetime", sideItem.datetime);
@@ -140,9 +140,10 @@
       const relatedItems = berita.filter((b) => String(b.id) !== String(article.id)).slice(0, 3);
 
       relatedItems.forEach((relItem) => {
-        const cardLink = createEl("a", "card");
+        const cardLink = createEl("a", "article-card");
         cardLink.href = `detail.html?id=${encodeURIComponent(relItem.id)}`;
 
+        const thumbnail = createEl("div", "article-card-thumb");
         const img = createEl("img");
         img.src = relItem.gambar || DEFAULT_IMAGE;
         img.alt = relItem.alt || relItem.judul;
@@ -150,16 +151,17 @@
         img.onerror = () => {
           img.src = DEFAULT_IMAGE;
         };
+        thumbnail.appendChild(img);
 
-        const body = createEl("div", "card-body");
-        const title = createEl("h3", "", relItem.judul);
-        const desc = createEl("p", "", relItem.ringkasan);
-        const badge = createEl("span", "badge", relItem.kategori || "Berita");
-        const time = createEl("time", "", relItem.tanggal || "");
+        const body = createEl("div", "article-card-body");
+        const badge = createEl("span", "article-category", relItem.kategori || "Berita");
+        const title = createEl("h4", "article-card-title", relItem.judul);
+        const desc = createEl("p", "article-card-desc", relItem.ringkasan);
+        const time = createEl("time", "article-card-date", relItem.tanggal || "");
         if (relItem.datetime) time.setAttribute("datetime", relItem.datetime);
 
-        body.append(title, desc, badge, time);
-        cardLink.append(img, body);
+        body.append(badge, title, desc, time);
+        cardLink.append(thumbnail, body);
         relatedCards.appendChild(cardLink);
       });
     }

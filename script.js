@@ -1218,6 +1218,9 @@ function initHomeArticles() {
         const title = featuredEl.querySelector(".featured-title");
         if (title) title.textContent = featuredItem.judul;
 
+        const category = featuredEl.querySelector(".featured-category");
+        if (category) category.textContent = featuredItem.kategori || "Kegiatan";
+
         const date = featuredEl.querySelector(".featured-date");
         if (date) date.textContent = featuredItem.tanggal || "";
     }
@@ -1248,13 +1251,16 @@ function initHomeArticles() {
 
             const info = document.createElement("div");
             info.className = "recent-info";
+            const category = document.createElement("span");
+            category.className = "article-category";
+            category.textContent = item.kategori || "Kegiatan";
             const h4 = document.createElement("h4");
             h4.className = "recent-item-title";
             h4.textContent = item.judul;
             const span = document.createElement("span");
             span.className = "recent-item-date";
             span.textContent = item.tanggal || "";
-            info.append(h4, span);
+            info.append(category, h4, span);
 
             link.append(thumbWrap, info);
 
@@ -1290,6 +1296,9 @@ function initHomeArticles() {
 
             const body = document.createElement("div");
             body.className = "article-card-body";
+            const category = document.createElement("span");
+            category.className = "article-category";
+            category.textContent = item.kategori || "Kegiatan";
             const h4 = document.createElement("h4");
             h4.className = "article-card-title";
             h4.textContent = item.judul;
@@ -1299,7 +1308,7 @@ function initHomeArticles() {
             const span = document.createElement("span");
             span.className = "article-card-date";
             span.textContent = item.tanggal || "";
-            body.append(h4, p, span);
+            body.append(category, h4, p, span);
 
             card.append(thumbWrap, body);
 

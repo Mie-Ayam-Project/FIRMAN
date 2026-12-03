@@ -56,7 +56,7 @@ function createProductCard(product) {
   const info = document.createElement("div");
   info.className = "product-info";
   info.append(
-    createProductText("h2", "product-title", product.judul),
+    createProductText("h3", "product-title", product.judul),
     createProductText("p", "product-desc", product.deskripsi),
   );
 
