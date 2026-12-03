@@ -1,7 +1,3 @@
-.about-page > .page-hero {
-  min-height: clamp(560px, 76svh, 760px);
-  padding: 120px 24px 64px;
-}
 
 .about-page > .page-hero::before {
   background: rgba(255, 255, 255, 0.62);
@@ -58,20 +54,117 @@
   font-size: 0.8rem;
 }
 
+/* ==============================
+   PARTNERS
+================================ */
+
+.about-page .about-intro-partners {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 32px;
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid #eaeaea;
+}
+
+/* Heading */
+
+.about-page .about-intro-partners-heading {
+  max-width: 260px;
+}
+
+.about-page .about-intro-partners-heading h3 {
+  margin: 0;
+  color: #242424;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.about-page .about-intro-partners-heading p {
+  margin: 8px 0 0;
+  color: #777;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+/* Partner List */
+
+.about-page .about-intro-partners-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+}
+
+/* Partner Card */
+
+.about-page .about-intro-partner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 12px;
+  border: 1px solid #ededed;
+  border-radius: 12px;
+  background: #fff;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.about-page .about-intro-partner:hover {
+  border-color: #e4caca;
+  background: #fffafa;
+}
+
+/* Partner Logo */
+
+.about-page .about-intro-partner-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 52px;
+}
+
+.about-page .about-intro-partner-logo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Partner Name */
+
+.about-page .about-intro-partner > span {
+  color: #555;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* ==============================
+   INTRO IMAGE
+================================ */
+
 .about-page .about-intro-image {
   border-radius: 16px;
 }
+
+/* ==============================
+   HISTORY
+================================ */
 
 .about-page .about-history {
   scroll-margin-top: 88px;
   padding: 72px clamp(20px, 7vw, 100px) 80px;
   background: #fafafa;
-  background-image: none;
-}
-
-.about-page .about-history-rings,
-.about-page .about-organization-rings {
-  display: none;
 }
 
 .about-page .about-history-heading {
@@ -109,6 +202,10 @@
 .about-page .about-history-marker {
   box-shadow: 0 0 0 4px rgba(211, 49, 49, 0.08);
 }
+
+/* ==============================
+   ORGANIZATION
+================================ */
 
 .about-page .about-organization {
   scroll-margin-top: 88px;
@@ -155,7 +252,12 @@
 }
 
 .about-page .about-org-mission {
-  background: #fff;
+  background: #d33131;
+}
+
+.about-page .about-org-mission h2,
+.about-page .about-org-mission ol {
+  color: #fff;
 }
 
 .about-page .about-organization-heading {
@@ -204,6 +306,18 @@
   background: #fff8f8;
 }
 
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+  .about-page > .page-hero {
+    min-height: auto !important;
+    height: auto !important;
+    padding: 104px 20px 64px !important;
+  }
+}
+
 @media (max-width: 700px) {
   .about-page .page-hero-content h1 {
     font-size: clamp(2rem, 8vw, 2.5rem);
@@ -221,6 +335,47 @@
   .about-page .about-intro-feature {
     font-size: 0.72rem;
   }
+
+  /* Partners */
+
+  .about-page .about-intro-partners {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 24px;
+    padding-top: 20px;
+  }
+
+  .about-page .about-intro-partners-heading {
+    max-width: 100%;
+  }
+
+  .about-page .about-intro-partners-heading h3 {
+    font-size: 1.2rem;
+  }
+
+  .about-page .about-intro-partners-heading p {
+    max-width: 420px;
+    font-size: 0.8rem;
+  }
+
+  .about-page .about-intro-partners-list {
+    gap: 10px;
+  }
+
+  .about-page .about-intro-partner {
+    padding: 14px 8px;
+    gap: 10px;
+  }
+
+  .about-page .about-intro-partner-logo {
+    height: 42px;
+  }
+
+  .about-page .about-intro-partner > span {
+    font-size: 0.7rem;
+  }
+
+  /* History */
 
   .about-page .about-history {
     padding: 48px 16px 56px;
@@ -244,6 +399,8 @@
     font-size: 0.88rem;
   }
 
+  /* Organization */
+
   .about-page .about-organization {
     padding: 48px 20px 60px;
   }
@@ -262,13 +419,5 @@
 
   .about-page .about-person-profile {
     width: min(48vw, 170px);
-  }
-}
-
-@media (max-width: 768px) {
-  .about-page > .page-hero {
-    min-height: clamp(420px, 66svh, 560px) !important;
-    height: auto !important;
-    padding: 104px 20px 52px !important;
   }
 }

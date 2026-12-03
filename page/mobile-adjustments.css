@@ -1,3 +1,18 @@
+@media (min-width: 901px) {
+  .produk-detail-container {
+    padding-top: 96px;
+  }
+
+  main.preorder {
+    padding-top: 128px;
+  }
+}
+
+.checkout {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
 @media (max-width: 639px) {
   .hero-showcase-section .kaleng-tengah {
     transform: translateX(-50%) scale(0.96);
@@ -27,13 +42,17 @@
 
 @media (max-width: 900px) {
   .produk-detail-container {
-    padding-top: 108px;
+    padding-top: 120px;
   }
 }
 
 @media (max-width: 640px) {
+  main.preorder {
+    padding-top: 120px;
+  }
+
   .checkout {
     bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-    padding-top: 20px;
+    padding: 24px 14px 16px;
   }
 }

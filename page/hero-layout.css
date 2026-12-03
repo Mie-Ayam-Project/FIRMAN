@@ -1,0 +1,17 @@
+.hero + .sheet {
+  margin-top: -34px;
+}
+
+.berita-index-container > .search {
+  margin: 0 auto 32px;
+}
+
+@media (max-width: 768px) {
+  .hero + .sheet {
+    margin-top: -34px !important;
+  }
+
+  .berita-index-container > .search {
+    margin: 0 auto 24px !important;
+  }
+}

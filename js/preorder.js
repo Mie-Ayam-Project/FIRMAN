@@ -45,17 +45,17 @@
                 return {
                     id: Number(p.id) || Date.now(),
                     name: p.judul,
-                    price: unitPrice < 100000 ? unitPrice * 24 : unitPrice,
+                    price: unitPrice < 100000 ? unitPrice * 30 : unitPrice,
                     img: fixImgPath(p.gambar),
                     desc: p.deskripsi || "",
                 };
             });
         }
         return [
-            { id: 1, name: "Sarden SIP Saus Tomat", price: 600000, img: DEFAULT_IMAGE, desc: "Sehat, lezat dan bergizi, pilihan terbaik olahan sarden TEFA POLIJE" },
-            { id: 2, name: "Sarden SIP Asin",       price: 600000, img: DEFAULT_IMAGE, desc: "Olahan ikan sarden dengan cita rasa asin gurih." },
-            { id: 3, name: "Sarden SIP Saus Cabai", price: 600000, img: DEFAULT_IMAGE, desc: "Ikan sarden bercita rasa pedas yang menggugah selera." },
-            { id: 4, name: "Sarden SIP Saus Tartar",price: 600000, img: DEFAULT_IMAGE, desc: "Saus tartar yang menghadirkan variasi rasa berbeda." },
+            { id: 1, name: "Sarden SIP Saus Tomat", price: 750000, img: DEFAULT_IMAGE, desc: "Sehat, lezat dan bergizi, pilihan terbaik olahan sarden TEFA POLIJE" },
+            { id: 2, name: "Sarden SIP Asin",       price: 750000, img: DEFAULT_IMAGE, desc: "Olahan ikan sarden dengan cita rasa asin gurih." },
+            { id: 3, name: "Sarden SIP Saus Cabai", price: 750000, img: DEFAULT_IMAGE, desc: "Ikan sarden bercita rasa pedas yang menggugah selera." },
+            { id: 4, name: "Sarden SIP Saus Tartar",price: 750000, img: DEFAULT_IMAGE, desc: "Saus tartar yang menghadirkan variasi rasa berbeda." },
         ];
     }
 
@@ -126,7 +126,7 @@
         },
 
         getPayment() {
-            return this._get(STORAGE_KEYS.PAYMENT) || "DP";
+            return this._get(STORAGE_KEYS.PAYMENT) || "DP (Uang Muka)";
         },
 
         savePayment(paymentMethod) {
@@ -213,8 +213,8 @@
         const totalPriceEl = $("#checkoutTotalPrice");
         const totalQty = cart.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
         const totalPrice = cart.reduce((sum, item) => {
-            const p = Number(item.price) || 600000;
-            const dusPrice = p < 100000 ? p * 24 : p;
+            const p = Number(item.price) || 750000;
+            const dusPrice = p < 100000 ? p * 30 : p;
             return sum + dusPrice * (Number(item.qty) || 0);
         }, 0);
         if (totalQtyEl) totalQtyEl.textContent = totalQty;
@@ -225,10 +225,10 @@
         const container = $("#cart");
         if (!container) return;
 
-        // Normalisasi harga per dus (24 kaleng)
+        // Normalisasi harga per dus (30 kaleng)
         cart.forEach((item) => {
             if (Number(item.price) > 0 && Number(item.price) < 100000) {
-                item.price = Number(item.price) * 24;
+                item.price = Number(item.price) * 30;
             }
         });
 
@@ -256,7 +256,7 @@
           <img src="${escapeHTML(item.img || DEFAULT_IMAGE)}" alt="${escapeHTML(item.name)}" loading="lazy" onerror="this.src='${DEFAULT_IMAGE}'">
           <div class="cart-info">
             <h3>${escapeHTML(item.name)}</h3>
-            <p>${formatRupiah(item.price)} <small style="font-size: 11px; color: #888; font-weight: normal;">/ dus (24 kaleng)</small></p>
+            <p>${formatRupiah(item.price)} <small style="font-size: 11px; color: #888; font-weight: normal;">/ dus (30 kaleng)</small></p>
             <div class="cart-qty-row">
               <div class="cart-qty-stepper">
                 <button class="cart-qty-btn" type="button" data-qty-action="minus" data-id="${item.id}" aria-label="Kurangi kuantitas">−</button>
@@ -329,7 +329,7 @@
             `<div class="total"><span>Total Harga</span><b>${formatRupiah(total)}</b></div>`;
 
         if (noteEl) {
-            noteEl.textContent = `Metode pembayaran: ${order.pay || "DP"}`;
+            noteEl.textContent = `Metode pembayaran: ${order.pay || "DP (Uang Muka)"}`;
         }
     }
 
@@ -357,7 +357,7 @@
             details,
             "-----------------------------------",
             `*💰 TOTAL TAGIHAN : ${formatRupiah(total)}*`,
-            `*💳 Metode Pembayaran :* ${order.pay || "DP"}`,
+            `*💳 Metode Pembayaran :* ${order.pay || "DP (Uang Muka)"}`,
             "",
             "Mohon konfirmasi pesanan dan informasi rekening/pembayarannya. Terima kasih! 🙏",
         ].join("\n");
@@ -718,7 +718,7 @@
             form2.addEventListener("submit", (e) => {
                 e.preventDefault();
                 const selectedPay = new FormData(form2).get("pay");
-                order.pay = selectedPay || "DP";
+                order.pay = selectedPay || "DP (Uang Muka)";
                 PreorderStore.savePayment(order.pay);
                 renderSummary();
                 showModal("m3", "next");

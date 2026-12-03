@@ -28,17 +28,7 @@ const Produk = [
     deskripsi:
       "Ikan sarden dengan saus cabai bercita rasa pedas yang menggugah selera.",
     harga: "Rp 25.000",
-  },
-  {
-    id: "4",
-    judul: "Sarden SIP Saus Tartar",
-    gambar:
-      "../../assets/images/produk/kalengsardenpolijesippengensardenpakenasitambahsambelmakanpakekerupukikanaselijemberjosjismantapbujang.png",
-    alt: "Sarden SIP Saus Tartar",
-    deskripsi:
-      "Olahan sarden dengan saus tartar yang menghasilkan rasa berbeda.",
-    harga: "Rp 25.000",
-  },
+  }
 ];
 
 if (typeof window !== "undefined") {

@@ -76,7 +76,7 @@ function createProductCard(product) {
 
   const unitNote = document.createElement("span");
   unitNote.className = "product-unit-note";
-  unitNote.textContent = "Min. pembelian 1 dus (24 kaleng)";
+  unitNote.textContent = "Min. pembelian 1 dus (30 kaleng)";
 
   priceWrap.append(priceEl, unitNote);
   bottom.append(priceWrap);
