@@ -409,15 +409,7 @@
    * Inisialisasi event listener search bar dan filter
    */
   function initEvents() {
-    if (categorySelect) {
-      categorySelect.addEventListener("change", () => {
-        selectedCategory = categorySelect.value;
-        currentPage = 1;
-        applyFilters();
-      });
-    }
-
-    // Form submit: Pencarian manual hanya dieksekusi saat klik tombol search atau tekan Enter
+    // Kategori & kata kunci hanya diterapkan saat tombol cari ditekan atau Enter (tidak live)
     if (searchForm) {
       searchForm.addEventListener("submit", (e) => {
         e.preventDefault();
