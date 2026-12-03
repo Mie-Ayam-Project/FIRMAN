@@ -12,7 +12,7 @@
     /* ==========================================================================
        1. Konfigurasi & Konstanta
        ========================================================================== */
-    const WHATSAPP_NUMBER = "6285648793646";
+    const WHATSAPP_NUMBER = "6285748427398";
 
     const STORAGE_KEYS = {
         CART: "FIRMAN_PREORDER_CART",
