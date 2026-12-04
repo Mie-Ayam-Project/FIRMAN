@@ -170,8 +170,6 @@ Font yang digunakan adalah **Poppins** dari Google Fonts.
 
 ## Struktur Folder
 
-> Sesuaikan dengan struktur repositori yang sebenarnya.
-
 ```text
 [NAMA-REPO]/
 ├── index.html                  # Landing page
