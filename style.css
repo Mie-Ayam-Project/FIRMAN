@@ -1,3 +1,38 @@
+/* ==========================================================================
+   FIRMAN - MAIN STYLESHEET (DAFTAR ISI)
+   ==========================================================================
+   01. DESIGN TOKENS & GLOBAL RESET
+   02. MOMENTUM SCROLL & VIEWPORT OVERRIDES
+   03. NAVBAR & MOBILE NAVIGATION DRAWER
+   04. HERO SECTION & SLIDER BUTTONS (BERANDA)
+   05. ABOUT SECTION (BERANDA)
+   06. RUNNING MARQUEE SEPARATOR
+   07. SECTION CONTAINERS & SHARED TITLE
+   08. PRODUCTS GRID & ORDER MODAL (BERANDA)
+   09. SHARED SUBPAGE HERO & PRODUK PAGE
+   10. TENTANG PAGE (INTRO, SEJARAH, VISI MISI & STRUKTUR ORGANISASI)
+   11. PRODUK DETAIL PAGE
+   12. GALLERY FAN CAROUSEL (BERANDA)
+   13. ARTICLE / BERITA SECTION (BERANDA)
+   14. FAQ & CONTACT FORM SECTION (BERANDA)
+   15. SITE FOOTER
+   16. CONTACT PAGE
+   17. ALAT PRODUKSI PAGE
+   18. TAHAPAN PRODUKSI PAGE
+   19. LOGIN PAGE
+   20. FOOTER MOBILE OVERRIDE
+   21. ADMIN DASHBOARD
+   22. GALERI PAGE & LIGHTBOX MODAL
+   23. BERITA INDEX PAGE
+   24. ADMIN FORMS, MODALS & TOAST NOTIFICATIONS
+   25. PREORDER, CART & CHECKOUT DIALOGS
+   26. BERITA DETAIL PAGE
+   ========================================================================== */
+
+/* ==========================================================================
+   01. DESIGN TOKENS & GLOBAL RESET
+   ========================================================================== */
+
 :root {
   --font-poppins: 'Poppins', sans-serif;
   --font-jakarta: 'Plus Jakarta Sans', sans-serif;
@@ -119,6 +154,10 @@ button,
   width: 0;
 }
 
+/* ==========================================================================
+   02. MOMENTUM SCROLL & VIEWPORT OVERRIDES
+   ========================================================================== */
+
 @media (max-width: 768px) {
   .viewport {
     position: static !important;
@@ -156,6 +195,10 @@ button,
   perspective: none !important;
   -webkit-perspective: none !important;
 }
+
+/* ==========================================================================
+   03. NAVBAR & MOBILE NAVIGATION DRAWER
+   ========================================================================== */
 
 .main-navbar,
 #navbar.navbar,
@@ -771,6 +814,10 @@ button,
 .main-navbar.nav-blur-red img {
   filter: brightness(0) invert(1);
 }
+
+/* ==========================================================================
+   04. HERO SECTION & SLIDER BUTTONS (BERANDA)
+   ========================================================================== */
 
 .container-hero {
   position: relative;
@@ -1550,6 +1597,10 @@ button,
   animation-play-state: paused !important;
 }
 
+/* ==========================================================================
+   05. ABOUT SECTION (BERANDA)
+   ========================================================================== */
+
 #about {
   position: relative;
   z-index: 45;
@@ -1956,6 +2007,10 @@ button,
   }
 }
 
+/* ==========================================================================
+   06. RUNNING MARQUEE SEPARATOR
+   ========================================================================== */
+
 .running-separator {
   display: block;
   width: 100%;
@@ -2051,6 +2106,10 @@ button,
     margin-inline: 2.25rem;
   }
 }
+
+/* ==========================================================================
+   07. SECTION CONTAINERS & SHARED TITLE
+   ========================================================================== */
 
 #products {
   position: relative;
@@ -2168,6 +2227,10 @@ button,
     padding: 3px 0.75rem;
   }
 }
+
+/* ==========================================================================
+   08. PRODUCTS GRID & ORDER MODAL (BERANDA)
+   ========================================================================== */
 
 .products-grid {
   display: grid;
@@ -2734,6 +2797,10 @@ button,
   }
 }
 
+/* ==========================================================================
+   09. SHARED SUBPAGE HERO & PRODUK PAGE
+   ========================================================================== */
+
 .page-hero {
   position: relative;
   isolation: isolate;
@@ -2934,6 +3001,10 @@ button,
     margin-top: 30px;
   }
 }
+
+/* ==========================================================================
+   10. TENTANG PAGE (INTRO, SEJARAH, VISI MISI & STRUKTUR ORGANISASI)
+   ========================================================================== */
 
 .about-section {
   position: relative;
@@ -3702,6 +3773,10 @@ button,
   }
 }
 
+/* ==========================================================================
+   11. PRODUK DETAIL PAGE
+   ========================================================================== */
+
 .produk-detail-container {
   max-width: 1200px;
   margin-inline: auto;
@@ -3962,6 +4037,10 @@ button,
     padding: 14px 20px;
   }
 }
+
+/* ==========================================================================
+   12. GALLERY FAN CAROUSEL (BERANDA)
+   ========================================================================== */
 
 .gallery-section {
   position: relative;
@@ -4242,6 +4321,10 @@ button,
     transform: translate3d(80px, 14px, -60px) scale(0.8) rotate(11deg);
   }
 }
+
+/* ==========================================================================
+   13. ARTICLE / BERITA SECTION (BERANDA)
+   ========================================================================== */
 
 .article-section {
   position: relative;
@@ -4541,6 +4624,10 @@ button,
   }
 }
 
+/* ==========================================================================
+   14. FAQ & CONTACT FORM SECTION (BERANDA)
+   ========================================================================== */
+
 #faq {
   background-color: var(--color-primary);
   padding-block: 5rem;
@@ -4796,6 +4883,10 @@ button,
   }
 }
 
+/* ==========================================================================
+   15. SITE FOOTER
+   ========================================================================== */
+
 .site-footer {
   color: #ffffff;
   background-color: #972424;
@@ -4983,6 +5074,10 @@ button,
   }
 }
 
+/* ==========================================================================
+   16. CONTACT PAGE
+   ========================================================================== */
+
 .contact-page {
   min-width: 320px;
   min-height: 100vh;
@@ -5146,6 +5241,10 @@ button,
     min-height: 220px;
   }
 }
+
+/* ==========================================================================
+   17. ALAT PRODUKSI PAGE
+   ========================================================================== */
 
 .alat-section {
   position: relative;
@@ -5414,6 +5513,10 @@ button,
     transition: none;
   }
 }
+
+/* ==========================================================================
+   18. TAHAPAN PRODUKSI PAGE
+   ========================================================================== */
 
 .production-timeline {
   position: relative;
@@ -5764,6 +5867,10 @@ button,
   }
 }
 
+/* ==========================================================================
+   19. LOGIN PAGE
+   ========================================================================== */
+
 .login-page {
   min-width: 320px;
   min-height: 100vh;
@@ -5979,6 +6086,10 @@ button,
   }
 }
 
+/* ==========================================================================
+   20. FOOTER MOBILE OVERRIDE
+   ========================================================================== */
+
 @media (max-width: 520px) {
   .site-footer-main {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -5999,6 +6110,10 @@ button,
     height: 180px;
   }
 }
+
+/* ==========================================================================
+   21. ADMIN DASHBOARD
+   ========================================================================== */
 
 body:has(.app) {
   background: var(--admin-bg);
@@ -6560,6 +6675,10 @@ body:has(.app) {
   }
 }
 
+/* ==========================================================================
+   22. GALERI PAGE & LIGHTBOX MODAL
+   ========================================================================== */
+
 .galeri-container,
 .sheet .galeri-container {
   width: 100%;
@@ -6908,6 +7027,10 @@ body:has(.app) {
   }
 }
 
+/* ==========================================================================
+   23. BERITA INDEX PAGE
+   ========================================================================== */
+
 .berita-index-container {
   width: min(1200px, 100% - 48px);
   width: 100%;
@@ -7238,6 +7361,10 @@ body:has(.app) {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   24. ADMIN FORMS, MODALS & TOAST NOTIFICATIONS
+   ========================================================================== */
 
 .btn {
   border: 1px solid #D33131;
@@ -7589,6 +7716,10 @@ label {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   25. PREORDER, CART & CHECKOUT DIALOGS
+   ========================================================================== */
 
 :where(.preorder, .preorder *, .checkout, .checkout *, dialog, dialog *, .toast) {
   box-sizing: border-box;
@@ -8978,6 +9109,10 @@ dialog .summary .total b {
   font-weight: 600;
   color: var(--color-primary);
 }
+
+/* ==========================================================================
+   26. BERITA DETAIL PAGE
+   ========================================================================== */
 
 .detail {
   padding: 110px 0 64px;

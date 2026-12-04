@@ -1,3 +1,7 @@
+/* ==========================================================================
+   CONTACT PAGE - HERO & CONTACT INFO
+   ========================================================================== */
+
 .contact-page #contact {
   padding: 120px 20px 56px;
   background: linear-gradient(180deg, #fff 0%, #f7f7f7 100%);
@@ -75,6 +79,10 @@
   line-height: 1.5;
 }
 
+/* ==========================================================================
+   CONTACT PAGE - MAP & CAPTION
+   ========================================================================== */
+
 .contact-page .contact-map {
   position: relative;
   min-height: 320px;
@@ -136,6 +144,10 @@
   font-weight: 600;
   text-decoration: none;
 }
+
+/* ==========================================================================
+   CONTACT PAGE - SERVICE REQUEST FORM
+   ========================================================================== */
 
 .contact-page .contact-service-section {
   padding: 64px 20px 84px;
@@ -206,6 +218,10 @@
   justify-content: center;
   margin-top: 0;
 }
+
+/* ==========================================================================
+   CONTACT PAGE - RESPONSIVE MOBILE (<= 700PX)
+   ========================================================================== */
 
 @media (max-width: 700px) {
   .contact-page #contact {

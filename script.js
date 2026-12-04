@@ -1,3 +1,7 @@
+/* ==========================================================================
+   01. DOM HELPERS, SCROLL CONFIG & GLOBAL NAVBAR STATE
+   ========================================================================== */
+
 const $ = (el) => document.querySelector(el);
 const $$ = (el) => document.querySelectorAll(el);
 
@@ -44,6 +48,10 @@ function updateGlobalNavbar(y) {
         navbar.classList.remove("nav-blur", "scrolled");
     }
 }
+
+/* ==========================================================================
+   02. SMOOTH SCROLLER (MOMENTUM SCROLL DESKTOP)
+   ========================================================================== */
 
 class SmoothScroller {
     constructor() {
@@ -400,7 +408,10 @@ function updateScrollBounds() {
     if (scroller && usesMomentumScroll()) scroller.updateBounds();
 }
 
-// mobile navbar menu toggle
+/* ==========================================================================
+   03. MOBILE NAVBAR MENU TOGGLE
+   ========================================================================== */
+
 function initMobileNavbar() {
     const toggleBtn = $("#navToggleBtn");
     const closeBtn = $("#mobileNavCloseBtn");
@@ -474,7 +485,10 @@ if (document.readyState === "loading") {
     initMobileNavbar();
 }
 
-// handle tombol slider
+/* ==========================================================================
+   04. SLIDER BUTTON INTERACTION (.btn-slider)
+   ========================================================================== */
+
 function setupSliderButton(btn) {
     // Jangan override slider custom di dalam dialog atau checkout preorder
     if (btn.closest("dialog") || btn.closest(".checkout") || btn.hasAttribute("data-custom-slider")) {
@@ -756,7 +770,10 @@ function initSliders() {
 
 initSliders();
 
-// carousel foto galeri
+/* ==========================================================================
+   05. GALLERY FAN CAROUSEL & LIGHTBOX MODAL (BERANDA)
+   ========================================================================== */
+
 function initGalleryFanCarousel() {
     const container = $("#galleryFanContainer");
     const prevBtn = $("#galleryPrevBtn");
@@ -1009,7 +1026,10 @@ function initGalleryFanCarousel() {
 window.addEventListener("DOMContentLoaded", initGalleryFanCarousel);
 initGalleryFanCarousel();
 
-// accordion faq
+/* ==========================================================================
+   06. FAQ ACCORDION & CONTACT / SERVICE FORMS
+   ========================================================================== */
+
 function initFaqAccordion() {
     const container = $("#faq") || document;
 
@@ -1225,9 +1245,9 @@ if (document.readyState === "loading") {
     initContactServiceForm();
 }
 
-// ==========================================================================
-// Sinkronisasi Section Artikel / Berita Beranda (js/data/berita.js)
-// ==========================================================================
+/* ==========================================================================
+   07. HOME ARTICLES / BERITA SYNC (js/data/berita.js)
+   ========================================================================== */
 function initHomeArticles() {
     const articleSection = $("#article");
     if (!articleSection) return;
@@ -1385,9 +1405,9 @@ if (document.readyState === "loading") {
     initHomeArticles();
 }
 
-// ==========================================================================
-// Display Scaling / Device Pixel Ratio Detector (Native JS)
-// ==========================================================================
+/* ==========================================================================
+   08. DISPLAY SCALING DETECTOR, PRODUCT CARD CLICK & OFFSCREEN PAUSE
+   ========================================================================== */
 (function initDisplayScaleDetector() {
     let currentMatchMedia = null;
     let currentListener = null;
