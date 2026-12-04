@@ -9,7 +9,7 @@
 Website profil dan sistem manajemen sumber daya produksi **TEFA Fish Canning**
 Politeknik Negeri Jember (POLIJE)
 
-![Status](https://img.shields.io/badge/Status-Prototype-D33131?style=for-the-badge)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Ffirman.mieayamproject.web.id%2F&up_message=online&down_message=offline&label=Website&style=for-the-badge&up_color=2EA44F&down_color=D33131)](https://firman.mieayamproject.web.id/)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
 
 [Kunjungi Website](https://firman.mieayamproject.web.id/)
@@ -83,14 +83,14 @@ Dengan tampilan modern dan responsif, FIRMAN diharapkan dapat mempermudah akses 
         <img src="https://github.com/Shevadzikra.png?size=100" width="90" alt="Shevadzikra Ihsan Aimanullah" /><br />
         <sub><b>Shevadzikra Ihsan Aimanullah</b></sub>
       </a><br />
-      <sub>UI/UX Designer & Multimedia Designer</sub>
+      <sub>Technical Writer & Frontend Developer</sub>
     </td>
     <td align="center">
       <a href="https://github.com/ImGathan">
         <img src="https://github.com/ImGathan.png?size=100" width="90" alt="Gathan Fairuz Izzuddin" /><br />
         <sub><b>Gathan Fairuz Izzuddin</b></sub>
       </a><br />
-      <sub>Technical Writer & Frontend Developer</sub>
+      <sub>UI/UX Designer & Multimedia Designer</sub>
     </td>
   </tr>
 </table>
