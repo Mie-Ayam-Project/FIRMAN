@@ -2,7 +2,7 @@
 
 <img src="assets/logo-team.png" alt="Logo Tim Mie Ayam 4 Porsi" width="150" />
 
-# 🐟 FIRMAN
+# FIRMAN
 
 ### Fish Canning Resources Management
 
