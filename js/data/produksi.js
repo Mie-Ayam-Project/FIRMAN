@@ -61,10 +61,11 @@ const tahapanProduksi = [
   {
     id: "4",
     nomor: "04",
-    judul: "Pengisian Kaleng",
-    gambar: "../assets/images/tahapan/Proses Sterilisasi.jpg",
-    alt: "Proses pengisian kaleng",
-    deskripsiKartu: "Ikan dimasukkan ke dalam kaleng food grade secara manual",
+    judul: "Sterilisasi (Retorting)",
+    gambar: "https://tefa-canning-polije.vercel.app/proseskrusial.jpg",
+    alt: "Proses sterilisasi dengan mesin retort",
+    deskripsiKartu:
+      "Kaleng dipanaskan dalam mesin retort untuk membunuh mikroorganisme berbahaya.",
     deskripsi: [
       "Kaleng dimasukkan ke mesin retort dan dipanaskan pada suhu 115–121°C selama 60–90 menit. Proses ini membunuh semua mikroorganisme berbahaya termasuk Clostridium botulinum.",
       "Produk menjadi aman, awet, dan siap dipasarkan tanpa perlu pendinginan.",
