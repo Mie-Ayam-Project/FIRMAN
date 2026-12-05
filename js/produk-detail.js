@@ -77,7 +77,7 @@
 
     if (titleEl) {
       if (String(product.id) === "1" || product.judul.includes("Saus Tomat")) {
-        titleEl.innerHTML = "Sarden Saus<br/>Saus Tomat";
+        titleEl.textContent = "Sarden Saus Tomat";
       } else {
         titleEl.textContent = product.judul;
       }

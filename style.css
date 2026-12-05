@@ -3853,13 +3853,36 @@ button,
   max-width: 460px;
 }
 
+.product-detail-price-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.375rem;
+}
+
 .product-hero .product-info .price {
   font-weight: 600;
   color: var(--color-primary);
   margin-top: 0;
-  margin-bottom: 1rem;
+  margin-bottom: 0;
   letter-spacing: -0.01em;
   font-size: clamp(20px, 2vw, 24px);
+}
+
+.product-detail-price-unit {
+  margin-left: 0.25rem;
+  color: #777777;
+  font-size: 0.6em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.product-hero .product-info .product-detail-unit-note {
+  margin: 0 0 1rem;
+  color: #666666;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .product-hero-action {
@@ -3914,6 +3937,7 @@ button,
 .others-title-wrap {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 0.625rem;
 }
 
@@ -3928,6 +3952,7 @@ button,
   font-weight: 600;
   color: var(--color-text-main);
   margin: 0;
+  text-align: left;
   letter-spacing: -0.01em;
   font-size: clamp(18px, 1.8vw, 22px);
 }
