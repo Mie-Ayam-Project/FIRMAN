@@ -209,6 +209,21 @@
   font-size: 0.95rem;
 }
 
+.contact-page .contact-service-form input[type="date"].form-input {
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.contact-page .contact-service-form input[type="date"].form-input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 150ms ease;
+}
+
+.contact-page .contact-service-form input[type="date"].form-input::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
 .contact-page .contact-service-form .form-textarea {
   min-height: 120px;
 }

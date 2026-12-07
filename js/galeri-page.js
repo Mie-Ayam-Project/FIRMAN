@@ -16,9 +16,9 @@
   let currentPage = 1;
   const itemsPerPage = 4; // Sesuai grid asimetris 4 item per halaman
   const SPAN_PATTERN = [7, 13, 12, 8];
-  let activeIndex = -1; // Index item yang sedang dibuka di modal
+  let activeIndex = -1;
+  let lastTriggerEl = null;
 
-  // Elemen DOM
   const galleryContainer = $(".gallery");
   const paginationNav = $(".pagination");
   let modalEl = null;
@@ -59,15 +59,14 @@
 
     figure.append(img, figcaption);
 
-    // Event klik / keyboard enter untuk membuka modal
     figure.addEventListener("click", () => {
-      openLightbox(index);
+      openLightbox(index, figure);
     });
 
     figure.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        openLightbox(index);
+        openLightbox(index, figure);
       }
     });
 
@@ -208,35 +207,35 @@
 
       modalEl.innerHTML = `
         <div class="galeri-modal-backdrop" id="galeriModalBackdrop"></div>
-        <div class="galeri-modal-dialog">
-          <button type="button" class="galeri-modal-close" id="galeriModalClose" aria-label="Tutup gambar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <div class="galeri-modal-dialog" aria-labelledby="galeriModalTitle">
+          <button type="button" class="galeri-modal-close" id="galeriModalClose" aria-label="Tutup pratinjau foto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
           </button>
           
-          <button type="button" class="galeri-modal-nav galeri-modal-prev" id="galeriModalPrev" aria-label="Gambar sebelumnya">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="galeri-modal-nav galeri-modal-prev" id="galeriModalPrev" aria-label="Foto sebelumnya">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="15 18 9 12 15 6"></polyline>
             </svg>
           </button>
 
-          <button type="button" class="galeri-modal-nav galeri-modal-next" id="galeriModalNext" aria-label="Gambar selanjutnya">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="galeri-modal-nav galeri-modal-next" id="galeriModalNext" aria-label="Foto berikutnya">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
           </button>
 
           <div class="galeri-modal-content">
             <div class="galeri-modal-img-wrap">
-              <img id="galeriModalImg" src="" alt="" />
-              <div class="galeri-modal-caption">
+              <img id="galeriModalImg" src="" alt="" width="880" height="560" />
+              <div class="galeri-modal-caption" id="galeriModalCaption">
                 <div class="galeri-modal-meta">
-                  <span class="galeri-modal-counter" id="galeriModalCounter">1 / 12</span>
+                  <span class="galeri-modal-counter" id="galeriModalCounter">1 / 5</span>
                 </div>
-                <h3 id="galeriModalTitle">Judul Dokumentasi</h3>
-                <p id="galeriModalDesc">Deskripsi dokumentasi kegiatan TEFA...</p>
+                <h3 id="galeriModalTitle"></h3>
+                <p id="galeriModalDesc"><span id="galeriModalDescText"></span><button type="button" class="galeri-modal-readmore" id="galeriModalReadMore" aria-expanded="false" aria-controls="galeriModalDesc" hidden>Baca selengkapnya</button></p>
               </div>
             </div>
           </div>
@@ -245,18 +244,36 @@
       document.body.appendChild(modalEl);
     }
 
-    // Pasang Event Listeners
     const closeBtn = $("#galeriModalClose");
     const backdrop = $("#galeriModalBackdrop");
     const prevBtn = $("#galeriModalPrev");
     const nextBtn = $("#galeriModalNext");
+    const readMoreBtn = $("#galeriModalReadMore");
 
     if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
     if (backdrop) backdrop.addEventListener("click", closeLightbox);
     if (prevBtn) prevBtn.addEventListener("click", prevLightbox);
     if (nextBtn) nextBtn.addEventListener("click", nextLightbox);
+    if (readMoreBtn) {
+      readMoreBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const caption = $("#galeriModalCaption") || modalEl.querySelector(".galeri-modal-caption");
+        if (!caption) return;
+        const expanded = !caption.classList.contains("is-expanded");
+        applyModalDescriptionState(expanded);
+      });
+    }
 
-    // Keyboard navigation
+    window.addEventListener("resize", () => {
+      if (modalEl && modalEl.classList.contains("is-open")) {
+        const caption = $("#galeriModalCaption");
+        const isExpanded = caption ? caption.classList.contains("is-expanded") : false;
+        if (!isExpanded) {
+          applyModalDescriptionState(false);
+        }
+      }
+    }, { passive: true });
+
     document.addEventListener("keydown", (e) => {
       if (!modalEl || !modalEl.classList.contains("is-open")) return;
       if (e.key === "Escape") {
@@ -269,32 +286,107 @@
     });
   }
 
-  /**
-   * Buka Lightbox dengan data index tertentu
-   */
-  function openLightbox(index) {
-    if (typeof galeri === "undefined" || !galeri[index]) return;
-    activeIndex = index;
+  let currentFullDescription = "";
 
-    updateLightboxContent();
+  function applyModalDescriptionState(expanded) {
+    if (!modalEl) return;
+    const caption = $("#galeriModalCaption") || modalEl.querySelector(".galeri-modal-caption");
+    const desc = $("#galeriModalDesc");
+    const descText = $("#galeriModalDescText");
+    const title = $("#galeriModalTitle");
+    const readMoreBtn = $("#galeriModalReadMore");
+    if (!desc || !descText || !readMoreBtn) return;
+
+    const fullText = currentFullDescription;
+    if (caption) {
+      caption.classList.toggle("is-expanded", expanded);
+      if (!expanded) caption.scrollTop = 0;
+    }
+
+    if (expanded) {
+      descText.textContent = fullText;
+      readMoreBtn.hidden = false;
+      readMoreBtn.textContent = "Sembunyikan";
+      readMoreBtn.setAttribute("aria-expanded", "true");
+      return;
+    }
+
+    readMoreBtn.textContent = "Baca selengkapnya";
+    readMoreBtn.setAttribute("aria-expanded", "false");
+
+    const fitTwoLines = () => {
+      descText.textContent = fullText;
+      readMoreBtn.hidden = true;
+
+      const lineHeight = parseFloat(window.getComputedStyle(desc).lineHeight) || 20;
+      const maxTwoLinesHeight = lineHeight * 2.35;
+      const titleTruncated = title ? title.scrollWidth > title.clientWidth + 2 : false;
+      const descOverflows = desc.scrollHeight > maxTwoLinesHeight;
+
+      if (!descOverflows && !titleTruncated) {
+        return;
+      }
+
+      readMoreBtn.hidden = false;
+      if (!descOverflows) {
+        return;
+      }
+
+      let low = 0;
+      let high = fullText.length;
+      let best = 0;
+
+      while (low <= high) {
+        const mid = Math.floor((low + high) / 2);
+        const candidate = fullText.slice(0, mid).trimEnd();
+        descText.textContent = `${candidate}...`;
+        if (desc.scrollHeight <= maxTwoLinesHeight) {
+          best = mid;
+          low = mid + 1;
+        } else {
+          high = mid - 1;
+        }
+      }
+
+      let cutText = fullText.slice(0, best).trimEnd();
+      const lastSpace = cutText.lastIndexOf(" ");
+      if (lastSpace > best * 0.7) {
+        const wordCut = cutText.slice(0, lastSpace).trimEnd().replace(/[.,;:!?-]+$/, "");
+        descText.textContent = `${wordCut}...`;
+        if (desc.scrollHeight <= maxTwoLinesHeight) {
+          return;
+        }
+      }
+      cutText = cutText.replace(/[.,;:!?-]+$/, "");
+      descText.textContent = `${cutText}...`;
+    };
+
+    fitTwoLines();
+    requestAnimationFrame(fitTwoLines);
+  }
+
+  function openLightbox(index, triggerEl) {
+    if (typeof galeri === "undefined" || !galeri[index]) return;
+    lastTriggerEl = triggerEl || document.activeElement;
+    activeIndex = index;
 
     if (modalEl) {
       modalEl.classList.add("is-open");
       modalEl.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden"; // Kunci scroll halaman
+      document.body.style.overflow = "hidden";
     }
+
+    updateLightboxContent();
+    const closeBtn = $("#galeriModalClose");
+    if (closeBtn) closeBtn.focus();
   }
 
-  /**
-   * Perbarui isi gambar & caption di dalam modal
-   */
   function updateLightboxContent() {
     const item = galeri[activeIndex];
     if (!item) return;
 
     const img = $("#galeriModalImg");
     const title = $("#galeriModalTitle");
-    const desc = $("#galeriModalDesc");
     const counter = $("#galeriModalCounter");
 
     if (img) {
@@ -302,42 +394,36 @@
       img.alt = item.alt || item.judul;
     }
     if (title) title.textContent = item.judul;
-    if (desc) desc.textContent = item.deskripsi || "";
+    currentFullDescription = (item.deskripsi || "").trim();
     if (counter) counter.textContent = `${activeIndex + 1} / ${galeri.length}`;
+
+    applyModalDescriptionState(false);
   }
 
-  /**
-   * Navigasi sebelumnya di modal
-   */
   function prevLightbox() {
     if (galeri.length <= 1) return;
     activeIndex = (activeIndex - 1 + galeri.length) % galeri.length;
     updateLightboxContent();
   }
 
-  /**
-   * Navigasi berikutnya di modal
-   */
   function nextLightbox() {
     if (galeri.length <= 1) return;
     activeIndex = (activeIndex + 1) % galeri.length;
     updateLightboxContent();
   }
 
-  /**
-   * Tutup modal
-   */
   function closeLightbox() {
     if (modalEl) {
       modalEl.classList.remove("is-open");
       modalEl.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = ""; // Pulihkan scroll
+      document.body.style.overflow = "";
+    }
+    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+      lastTriggerEl.focus();
+      lastTriggerEl = null;
     }
   }
 
-  /**
-   * Inisialisasi Utama
-   */
   function init() {
     initLightboxModal();
     renderGallery();
