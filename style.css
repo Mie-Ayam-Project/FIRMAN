@@ -5276,264 +5276,603 @@ button,
   z-index: 1;
   overflow: hidden;
   margin-top: -34px;
-  padding: 68px clamp(18px, 6vw, 72px) 32px;
+  padding: clamp(36px, 4.5vw, 56px) clamp(18px, 5vw, 56px) clamp(48px, 5.5vw, 72px);
   border-radius: 30px 30px 0 0;
-  background-color: #f5f5f5;
-  background-image: radial-gradient(ellipse at 50% 46%,
-      rgba(211, 49, 49, 0.13) 0%,
-      rgba(211, 49, 49, 0.06) 34%,
-      rgba(245, 245, 245, 0) 72%);
+  background-color: #f6f6f6;
 }
 
-.alat-rings {
-  position: absolute;
-  z-index: 0;
-  top: calc(50% + 22px);
-  left: 50%;
-  width: min(68vw, 1100px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: repeating-radial-gradient(circle,
-      transparent 0,
-      transparent 68px,
-      rgba(211, 49, 49, 0.14) 69px,
-      rgba(211, 49, 49, 0.14) 70px,
-      transparent 71px,
-      transparent 138px);
-  -webkit-mask: repeating-conic-gradient(#000 0deg 2.5deg,
-      transparent 2.5deg 5.5deg);
-  mask: repeating-conic-gradient(#000 0deg 2.5deg,
-      transparent 2.5deg 5.5deg);
-  opacity: 0.75;
-  pointer-events: none;
-  transform: translate(-50%, -50%) translateZ(0);
-}
-
-.alat-list {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: 14px;
-  width: min(100%, 800px);
+.alat-shell {
+  width: min(100%, 1120px);
   margin: 0 auto;
 }
 
-.alat-card {
-  display: grid;
-  grid-template-columns: minmax(0, 36.5%) minmax(0, 1fr);
-  gap: 26px;
+.alat-intro-bar {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  min-height: 344px;
-  padding: 23px 22px;
-  border: 1px solid rgba(34, 34, 34, 0.16);
-  border-radius: 11px;
-  background: #F2F2F2;
-  box-shadow: 0 3px 4px rgba(34, 34, 34, 0.18);
-  transition:
-    opacity 320ms ease,
-    transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  content-visibility: auto;
-  contain-intrinsic-size: 800px 344px;
+  text-align: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e2e2e2;
 }
 
-.alat-card.is-reveal-ready:not(.is-visible) {
+.alat-intro-eyebrow {
+  display: block;
+  margin-bottom: 2px;
+  color: #b92525;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.alat-intro-heading {
+  margin: 0;
+  color: #1c1c1c;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.alat-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.alat-jump-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #dcdcdc;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #242424;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.alat-jump-num {
+  color: #b92525;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.alat-jump-link:hover {
+  border-color: #b92525;
+  background: #fdf2f2;
+  color: #1c1c1c;
+}
+
+.alat-jump-link.is-active {
+  border-color: #b92525;
+  background: #b92525;
+  color: #ffffff;
+}
+
+.alat-jump-link.is-active .alat-jump-num {
+  color: #ffffff;
+}
+
+.alat-jump-link:active {
+  opacity: 0.9;
+}
+
+.alat-jump-link:focus-visible {
+  outline: 2px solid #b92525;
+  outline-offset: 2px;
+}
+
+.alat-stage-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 56px;
+}
+
+.alat-stage-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d4d4d4;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1c1c1c;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.alat-stage-nav[hidden] {
+  display: none !important;
+}
+
+.alat-stage-nav svg {
+  width: 20px;
+  height: 20px;
+}
+
+.alat-stage-prev {
+  left: 0;
+}
+
+.alat-stage-next {
+  right: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .alat-stage-nav:hover {
+    border-color: #b92525;
+    background: #b92525;
+    color: #ffffff;
+  }
+}
+
+.alat-stage-nav:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.alat-stage-nav:focus-visible {
+  outline: 2px solid #b92525;
+  outline-offset: 2px;
+}
+
+.alat-carousel-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+}
+
+.alat-card {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  gap: 24px;
+  width: min(100%, 780px);
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #e4e4e4;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 14px 36px rgba(28, 28, 28, 0.11);
+  overflow: hidden;
+  transition:
+    transform 280ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 240ms cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.alat-card.is-wrapping {
+  transition: none !important;
+}
+
+.alat-card[data-pos="center"] {
+  z-index: 10;
+  opacity: 1;
+  transform: translate3d(0%, 0, 0) scale(1);
+}
+
+.alat-card[data-pos="prev"],
+.alat-card[data-pos="next"] {
+  z-index: 5;
+  opacity: 0.48;
+  cursor: pointer;
+  user-select: none;
+}
+
+.alat-card[data-pos="prev"] {
+  transform: translate3d(-26%, 0, 0) scale(0.86);
+}
+
+.alat-card[data-pos="next"] {
+  transform: translate3d(26%, 0, 0) scale(0.86);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .alat-card[data-pos="prev"]:hover {
+    opacity: 0.72;
+    transform: translate3d(-25%, 0, 0) scale(0.875);
+  }
+
+  .alat-card[data-pos="next"]:hover {
+    opacity: 0.72;
+    transform: translate3d(25%, 0, 0) scale(0.875);
+  }
+}
+
+.alat-card[data-pos="hidden-left"],
+.alat-card[data-pos="hidden-right"] {
+  z-index: 1;
   opacity: 0;
-  transform: translateY(18px);
+  pointer-events: none;
+}
+
+.alat-card[data-pos="hidden-left"] {
+  transform: translate3d(-40%, 0, 0) scale(0.76);
+}
+
+.alat-card[data-pos="hidden-right"] {
+  transform: translate3d(40%, 0, 0) scale(0.76);
+}
+
+.alat-card.is-feature {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: stretch;
+}
+
+.alat-card.is-feature.is-reversed {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+
+.alat-card.is-feature.is-reversed .alat-media {
+  order: 2;
+}
+
+.alat-card.is-critical {
+  border-color: rgba(211, 49, 49, 0.32);
+}
+
+.alat-card.is-critical .alat-index-tag {
+  background: var(--color-primary);
+}
+
+.alat-stage-footer {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.alat-stage-caption {
+  margin: 0;
+  color: #4a4a4a;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.alat-media {
+  position: relative;
+  min-width: 0;
+  border-radius: 12px;
+  background: #eaeaea;
+  overflow: hidden;
+}
+
+.alat-card.is-feature .alat-media {
+  min-height: 260px;
 }
 
 .alat-img {
   display: block;
   width: 100%;
-  height: 296px;
-  background: #f1f1f1;
-  border-radius: 8px;
+  height: 100%;
   object-fit: cover;
   object-position: center;
 }
 
+/* Mencegah foto berorientasi portrait menarik tinggi seluruh kartu horizontal */
+.alat-card.is-feature .alat-img {
+  position: absolute;
+  inset: 0;
+}
+
+.alat-index-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: rgba(28, 28, 28, 0.86);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .alat-img-missing {
   display: grid;
-  min-height: 150px;
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
   margin: 0;
-  padding: 12px;
+  padding: 16px;
   place-items: center;
   background: #e9e7e7;
-  color: #777;
-  font-size: 0.78rem;
+  color: #555555;
+  font-size: 0.82rem;
   text-align: center;
 }
 
 .alat-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
   min-width: 0;
-  padding: 0;
+  padding: 2px 4px 2px 0;
+}
+
+.alat-card.is-feature.is-reversed .alat-body {
+  padding: 2px 0 2px 4px;
+}
+
+.alat-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.alat-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #b92525;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.alat-stage::before {
+  content: "";
+  width: 14px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--color-primary);
+  flex-shrink: 0;
 }
 
 .alat-title {
   margin: 0;
-  color: #282828;
-  font-size: 1.4rem;
+  color: #1c1c1c;
+  font-size: clamp(1.05rem, 1.45vw, 1.22rem);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.alat-desc-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .alat-desc {
-  margin: 6px 0 12px;
-  color: #555;
-  font-size: 0.9rem;
+  margin: 0;
+  color: #4a4a4a;
+  font-size: 0.8125rem;
   line-height: 1.55;
 }
 
-.alat-specs-title {
-  position: relative;
-  margin: 0 0 5px;
-  padding-left: 26px;
-  color: #333;
-  font-size: 0.95rem;
-  font-weight: 700;
-}
-
-.alat-specs-title::before {
+.alat-sr-only {
   position: absolute;
-  top: 50%;
-  left: 0;
-  width: 20px;
-  height: 20px;
-  background: url("assets/icons/GearWideConnected.svg") center / contain no-repeat;
-  content: "";
-  transform: translateY(-50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.alat-specs ul {
+.alat-specs {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid #ececec;
+}
+
+.alat-spec-grid {
   display: grid;
-  gap: 2px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
   margin: 0;
-  padding: 0 0 0 8px;
-  color: #5c5c5c;
-  font-size: 0.8rem;
+}
+
+.alat-spec-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.alat-spec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(211, 49, 49, 0.18);
+  border-radius: 7px;
+  background: #fdf2f2;
+  color: #b92525;
+}
+
+.alat-spec-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.alat-spec-val {
+  margin: 0;
+  color: #242424;
+  font-size: 0.77rem;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.35;
+  overflow-wrap: break-word;
 }
 
-.alat-specs li {
-  position: relative;
-  padding-left: 30px;
-  list-style: none;
-}
-
-.alat-specs li::before {
-  position: absolute;
-  top: 0.58em;
-  left: 0;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  content: "";
+.alat-loading,
+.alat-empty,
+.alat-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 36px 24px;
+  border: 1px solid #e2e2e2;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #4a4a4a;
+  font-size: 0.95rem;
+  text-align: center;
 }
 
 .alat-error {
-  margin: 0;
-  padding: 24px;
-  color: #8b1f1f;
-  text-align: center;
+  border-color: #f5c2c2;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+@media (max-width: 960px) {
+  .alat-stage-wrap {
+    padding-inline: 52px;
+  }
+
+  .alat-card[data-pos="prev"],
+  .alat-card[data-pos="hidden-left"] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-8%, 0, 0) scale(0.96);
+  }
+
+  .alat-card[data-pos="next"],
+  .alat-card[data-pos="hidden-right"] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(8%, 0, 0) scale(0.96);
+  }
+
+  .alat-card.is-feature,
+  .alat-card.is-feature.is-reversed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .alat-card.is-feature.is-reversed .alat-media {
+    order: 0;
+  }
+
+  .alat-card.is-feature .alat-media {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+
+  .alat-card.is-feature .alat-img {
+    position: static;
+  }
+
+  .alat-body,
+  .alat-card.is-feature.is-reversed .alat-body {
+    padding: 4px 6px 8px;
+  }
 }
 
 @media (max-width: 768px) {
   .alat-section {
-    padding: 48px 16px 28px;
+    padding: 40px 18px 56px;
     border-radius: 26px 26px 0 0;
   }
 
-  .alat-rings {
-    top: calc(50% + 12px);
-    width: 62vw;
-    background: repeating-radial-gradient(circle,
-        transparent 0,
-        transparent 25px,
-        rgba(211, 49, 49, 0.14) 26px,
-        rgba(211, 49, 49, 0.14) 27px,
-        transparent 28px,
-        transparent 52px);
-    opacity: 0.55;
+  .alat-intro-bar {
+    gap: 14px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
   }
 
-  .alat-list {
-    gap: 10px;
+  .alat-jump-nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .alat-jump-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .alat-stage-wrap {
+    padding-inline: 0;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .alat-carousel-track {
+    order: 1;
+    width: 100%;
+  }
+
+  .alat-stage-nav {
+    position: static;
+    transform: none;
+    order: 2;
+  }
+
+  .alat-stage-nav:active {
+    transform: scale(0.95);
   }
 
   .alat-card {
-    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
-    gap: clamp(8px, 3vw, 14px);
-    min-height: clamp(100px, 40vw, 190px);
-    padding: clamp(12px, 2.5vw, 18px);
-    border-radius: 9px;
+    padding: 20px;
+    gap: 18px;
   }
 
-  .alat-img {
-    height: clamp(64px, calc(45vw - 52px), 164px);
-    border-radius: 7px;
-  }
-
-  .alat-body {
+  .alat-body,
+  .alat-card.is-feature.is-reversed .alat-body {
     padding: 0;
-  }
-
-  .alat-title {
-    font-size: clamp(0.7rem, 3.2vw, 0.9rem);
-  }
-
-  .alat-desc {
-    margin: 4px 0 6px;
-    font-size: clamp(0.58rem, 2.5vw, 0.7rem);
-    line-height: 1.4;
-  }
-
-  .alat-specs-title {
-    margin-bottom: 3px;
-    padding-left: 16px;
-    font-size: clamp(0.58rem, 2.4vw, 0.68rem);
-  }
-
-  .alat-specs-title::before {
-    width: 11px;
-    height: 11px;
-  }
-
-  .alat-specs ul {
-    gap: 1px;
-    padding-left: 8px;
-    font-size: clamp(0.52rem, 2.1vw, 0.62rem);
-    line-height: 1.3;
-  }
-
-  .alat-specs li {
-    padding-left: 10px;
-  }
-
-  .alat-specs li::before {
-    width: 4px;
-    height: 4px;
   }
 }
 
 @media (max-width: 520px) {
   .alat-card {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    min-height: 0;
-    padding: 14px;
-    contain-intrinsic-size: 800px 450px;
+    padding: 18px;
+    border-radius: 16px;
   }
 
-  .alat-img {
-    height: clamp(150px, 54vw, 230px);
+  .alat-spec-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .alat-card {
-    opacity: 1;
+    transition: opacity 180ms ease;
+  }
+
+  .alat-card[data-pos="prev"],
+  .alat-card[data-pos="next"],
+  .alat-card[data-pos="hidden-left"],
+  .alat-card[data-pos="hidden-right"] {
     transform: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .alat-jump-link,
+  .alat-stage-nav {
     transition: none;
   }
 }
@@ -7039,6 +7378,7 @@ body:has(.app) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .galeri-modal,
   .galeri-modal-dialog,
   .galeri-modal-close,
